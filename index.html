@@ -2,71 +2,1327 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Page Title</title>
-    <meta name="description" content="Short page summary" />
-    <link rel="icon" href="favicon.ico" />
-    <link rel="stylesheet" href="/styles/main.css" />
-    <!-- Exteral CDN Links -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SGS – Turn Legacy Into Your Competitive Edge</title>
+    <meta
+      name="description"
+      content="From outdated systems to AI-powered, cloud-ready platforms, SGS modernizes the way your business works."
+    />
+
+    <!-- Fonts: Playfair Display (headings) + Lato (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Bootstrap 5.3 -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet"
     />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
-      crossorigin="anonymous"
-    />
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
-      crossorigin="anonymous"
-    ></script>
+
+    <!-- Flaticon UIcons (regular rounded + brands) -->
     <link
       rel="stylesheet"
-      href="https://cdn-uicons.flaticon.com/4.0.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css"
+    />
+
+    <!-- Custom styles -->
+    <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
-    <main>
-      <section class="hero-section-container">
-        <header>
-          <div class="logo-container">
-            <img src="/images/SGS_LOGO.png" />
+    <a class="visually-hidden-focusable skip-link" href="#main"
+      >Skip to main content</a
+    >
+
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <header class="site-header pt-3 position-fixed">
+      <div class="container">
+        <nav
+          class="navbar navbar-expand-lg bg-white site-nav px-3"
+          aria-label="Main navigation"
+        >
+          <a class="navbar-brand py-1" href="#">
+            <img
+              src="./images/SGS_LOGO.png"
+              width="170"
+              height="56"
+              alt="SGS – Value. Innovation. Experience."
+              class="site-logo"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="fi fi-rr-menu-burger fs-4 d-flex" aria-hidden="true"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-lg-auto gap-lg-3 py-3 py-lg-0">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  What we do
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <!-- Submenu items are not defined in the wireframe -->
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Who we are
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Insights
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Careers</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">Contactus</a>
+              </li>
+            </ul>
+
+            <a
+              href="#contact"
+              class="btn btn-brand d-inline-flex align-items-center gap-2 mb-3 mb-lg-0"
+            >
+              <i class="fi fi-rr-phone-call d-flex" aria-hidden="true"></i>
+              Let’s Talk
+            </a>
           </div>
-          <div class="nav-menu-container">
-            <ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ============ HERO ============ -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="row align-items-center gy-5 py-5">
+            <div class="col-12 col-lg-6">
+              <p
+                class="hero-badge d-inline-block bg-white border small mb-3 px-3 py-1"
+              >
+                Modernize faster. Grow with confidence.
+              </p>
+              <h1 id="hero-title" class="hero-title fw-bold mb-3">
+                <span class="font-heading text-accent">Turn Legacy</span> Into
+                Your Competitive Edge.
+              </h1>
+              <p class="lead-text text-body-muted mb-4">
+                From outdated systems to AI-powered, cloud-ready platforms, we
+                modernize the way your business works
+              </p>
+              <div class="d-flex flex-wrap gap-3">
+                <a
+                  href="#"
+                  class="btn btn-light-outline d-inline-flex align-items-center gap-2"
+                >
+                  Explore our Products
+                  <i
+                    class="fi fi-rr-arrow-small-right d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <a href="#contact" class="btn btn-secondary-brand"
+                  >Talk to Our Experts</a
+                >
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <div class="hero-visual mx-auto">
+                <img
+                  src="/images/hero-section-img.png"
+                  width="560"
+                  height="560"
+                  class="img-fluid position-relative"
+                  alt="Smiling businessman in a grey suit holding an open laptop"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Partner logos strip -->
+        <div class="partners pb-4">
+          <p class="text-center text-body-muted mb-3">
+            Backed by Global Standards &amp; Leading Technology Partners
+          </p>
+          <div class="marquee">
+            <ul class="marquee__track list-unstyled mb-0">
+              <li><img src="/images/Brand-logos/IBM_logo.png" alt="IBM" /></li>
               <li>
-                <a href="#"> What we do </a>
+                <img
+                  src="/images/Brand-logos/microsoft-logo-dark.png"
+                  alt="Microsoft"
+                />
               </li>
               <li>
-                <a href="#">Who we are</a>
+                <img src="/images/Brand-logos/Oracle-logo.png" alt="Oracle" />
               </li>
               <li>
-                <a href="#">Insights</a>
+                <img
+                  src="/images/Brand-logos/Salesforce%20Logo.png"
+                  alt="Salesforce"
+                />
               </li>
               <li>
-                <a href="#">Careers</a>
-              </li>
-              <li>
-                <a href="#">Contactus</a>
+                <img
+                  src="/images/Brand-logos/servicenow-logo.png"
+                  alt="ServiceNow"
+                />
               </li>
             </ul>
           </div>
-          <button class="primary-button">
-            <i class="fi fi-rr-phone-call"></i>
-            Let's Talk
-          </button>
-        </header>
+        </div>
+      </section>
+
+      <!-- ============ WHY SGS ============ -->
+      <section class="section bg-white" aria-labelledby="why-title">
+        <div class="container">
+          <h2 id="why-title" class="section-title mb-2">
+            Why <span class="text-accent">SGS?</span>
+          </h2>
+          <p class="lead-text text-body-muted mb-4 mb-lg-5">
+            Expertise you can rely on, solutions built around you and results
+            that last.
+          </p>
+
+          <div class="row g-3 g-lg-4">
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="why-card h-100 bg-white border p-3 p-lg-4">
+                <div class="d-flex align-items-end gap-3 mb-3">
+                  <span class="why-num font-heading fw-bold" aria-hidden="true"
+                    >01</span
+                  >
+                  <h3 class="why-title h6 mb-1">Expertise</h3>
+                </div>
+                <p class="text-body-muted mb-0">
+                  Our crew of software engineers, designers, and project
+                  managers are constantly updated on the best practices and
+                  always on the lookout for innovation.
+                </p>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="why-card h-100 bg-white border p-3 p-lg-4">
+                <div class="d-flex align-items-end gap-3 mb-3">
+                  <span class="why-num font-heading fw-bold" aria-hidden="true"
+                    >02</span
+                  >
+                  <h3 class="why-title h6 mb-1">Tailored Solutions</h3>
+                </div>
+                <p class="text-body-muted mb-0">
+                  Every business is a masterpiece, and yours is no different and
+                  deserves all our attention. We never rush with our work;
+                  instead, we take time to understand
+                </p>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="why-card h-100 bg-white border p-3 p-lg-4">
+                <div class="d-flex align-items-end gap-3 mb-3">
+                  <span class="why-num font-heading fw-bold" aria-hidden="true"
+                    >03</span
+                  >
+                  <h3 class="why-title h6 mb-1">Agility and value</h3>
+                </div>
+                <p class="text-body-muted mb-0">
+                  Time-to-market matters! Our agile development approach ensures
+                  your project goes smoothly, adjusts to any changes needed, and
+                  is finished on time.
+                </p>
+              </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+              <article class="why-card h-100 bg-white border p-3 p-lg-4">
+                <div class="d-flex align-items-end gap-3 mb-3">
+                  <span class="why-num font-heading fw-bold" aria-hidden="true"
+                    >04</span
+                  >
+                  <h3 class="why-title h6 mb-1">Excellence and Certified</h3>
+                </div>
+                <p class="text-body-muted mb-0">
+                  Your vision, our expertise, working side by side at every
+                  stage. Backed by ISO 9001:2015 and ISO/IEC 27001:2022
+                  certifications and partnerships with Microsoft, IBM,
+                  ServiceNow and Salesforce.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ TESTIMONIALS (stacked card slider) ============ -->
+      <section
+        id="testimonials"
+        class="section bg-soft"
+        aria-labelledby="results-title"
+      >
+        <div class="container">
+          <div
+            class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4 mb-lg-5"
+          >
+            <div>
+              <h2 id="results-title" class="section-title mb-2">
+                Results Our Clients <span class="text-accent">Talk About</span>
+              </h2>
+              <p class="lead-text text-body-muted mb-0">
+                Real results from the partners who trust us to bring their
+                vision to life.
+              </p>
+            </div>
+
+            <div class="d-flex gap-2 align-items-center">
+              <button
+                id="stackPrev"
+                class="btn-circle btn-circle-outline"
+                type="button"
+                aria-label="Previous testimonial"
+              >
+                <i
+                  class="fi fi-rr-angle-small-left d-flex"
+                  aria-hidden="true"
+                ></i>
+              </button>
+              <span
+                id="stackCount"
+                class="small text-body-muted px-1"
+                aria-live="polite"
+              ></span>
+              <button
+                id="stackNext"
+                class="btn-circle btn-circle-solid"
+                type="button"
+                aria-label="Next testimonial"
+              >
+                <i
+                  class="fi fi-rr-angle-small-right d-flex"
+                  aria-hidden="true"
+                ></i>
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="card-stack"
+            id="cardStack"
+            aria-roledescription="carousel"
+            aria-label="Client testimonials"
+          >
+            <!-- Card 1 -->
+            <div class="stack-card">
+              <div class="row align-items-center gy-4">
+                <div class="col-12 col-lg-6 pe-lg-5">
+                  <figure class="mb-0">
+                    <span class="quote-mark font-heading" aria-hidden="true"
+                      >“</span
+                    >
+                    <blockquote class="text-body-muted mb-4">
+                      <p class="mb-0">
+                        SGS transformed our Salesforce case management process
+                        by automating workflows, document generation,
+                        e-signatures, and integrations. The new system has
+                        reduced manual work, improved case tracking, and made it
+                        easier for the public to submit complaints. Their team
+                        was professional, responsive, and took the time to
+                        understand our unique needs. I highly recommend SGS as a
+                        trusted Salesforce partner.
+                      </p>
+                    </blockquote>
+                    <figcaption class="testimonial-author bg-white border p-3">
+                      <span class="d-block fs-5 text-dark">Rudy Jamison</span>
+                      <span class="d-block small text-body-muted">
+                        Executive Director, Jacksonville Human Rights Commission
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="testimonial-media position-relative">
+                    <img
+                      src="images/Testmonial-banner-1.png"
+                      width="600"
+                      height="420"
+                      class="img-fluid w-100"
+                      alt="Rudy Jamison recording a video testimonial"
+                    />
+                    <button
+                      type="button"
+                      class="btn-play"
+                      data-bs-toggle="modal"
+                      data-bs-target="#videoModal"
+                      data-video="https://youtu.be/OpLiMDHoVOg?si=zviaGjttRFFPxgOO"
+                      aria-label="Play Rudy Jamison’s video testimonial"
+                    >
+                      <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="stack-card">
+              <div class="row align-items-center gy-4">
+                <div class="col-12 col-lg-6 pe-lg-5">
+                  <figure class="mb-0">
+                    <span class="quote-mark font-heading" aria-hidden="true"
+                      >“</span
+                    >
+                    <blockquote class="text-body-muted mb-4">
+                      <p class="mb-0">
+                        SGS helped us solve challenges with managing our files
+                        electronically and worked closely with us to ensure we
+                        understood how the system would support our needs. Their
+                        team met with us frequently, provided excellent customer
+                        service, and was always readily available throughout the
+                        implementation. Because of the system SGS delivered, our
+                        staff can work through cases more efficiently, and we
+                        are able to serve the citizens of Jacksonville in a more
+                        professional manner. They were professional, easy to
+                        work with, and committed to developing a solution that
+                        works for the organization.
+                      </p>
+                    </blockquote>
+                    <figcaption class="testimonial-author bg-white border p-3">
+                      <span class="d-block fs-5 text-dark">
+                        Michelle J. Banks
+                      </span>
+                      <span class="d-block small text-body-muted">
+                        Executive Assistant, Jacksonville Human Rights
+                        Commission
+                      </span>
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="testimonial-media position-relative">
+                    <img
+                      src="images/Testmonial-banner-2.png"
+                      width="600"
+                      height="420"
+                      loading="lazy"
+                      class="img-fluid w-100"
+                      alt="Client Name video testimonial"
+                    />
+                    <button
+                      type="button"
+                      class="btn-play"
+                      data-bs-toggle="modal"
+                      data-bs-target="#videoModal"
+                      data-video="https://youtu.be/r9bsSfgPMhs?si=N3fO_lqIsrQGiaB4"
+                      aria-label="Play Client Name’s video testimonial"
+                    >
+                      <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="stack-card">
+              <div class="row align-items-center gy-4">
+                <div class="col-12 col-lg-6 pe-lg-5">
+                  <figure class="mb-0">
+                    <span class="quote-mark font-heading" aria-hidden="true"
+                      >“</span
+                    >
+                    <blockquote class="text-body-muted mb-4">
+                      <p class="mb-0">
+                        SGS helped bring our vision to life. They provided us
+                        with the original mock-ups of the design, to get started
+                        with. I would like to thank Anand; he is committed to
+                        not just working with us but partnering with us in
+                        developing our product. I really feel like he and SGS
+                        has taken ownership of this new website and what it’s
+                        going to provide. I feel like he and the company are
+                        invested in providing a good quality website for us and
+                        for community of people.
+                      </p>
+                    </blockquote>
+                    <figcaption class="testimonial-author bg-white border p-3">
+                      <span class="d-block fs-5 text-dark"
+                        >Chad Sykes Burns</span
+                      >
+                      <span class="d-block small text-body-muted"
+                        >Former Director of Communications, Early Learning
+                        Coalition of Duval County</span
+                      >
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="testimonial-media position-relative">
+                    <img
+                      src="images/Testmonial-banner-3.png"
+                      width="600"
+                      height="420"
+                      loading="lazy"
+                      class="img-fluid w-100"
+                      alt="Client Name video testimonial"
+                    />
+                    <button
+                      type="button"
+                      class="btn-play"
+                      data-bs-toggle="modal"
+                      data-bs-target="#videoModal"
+                      data-video="https://youtu.be/j8QWC3IkyO4?si=_AvfmHqbgMXb4MK9"
+                      aria-label="Play Client Name’s video testimonial"
+                    >
+                      <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="stack-card">
+              <div class="row align-items-center gy-4">
+                <div class="col-12 col-lg-6 pe-lg-5">
+                  <figure class="mb-0">
+                    <span class="quote-mark font-heading" aria-hidden="true"
+                      >“</span
+                    >
+                    <blockquote class="text-body-muted mb-4">
+                      <p class="mb-0">
+                        We were appreciated for the thorough screening and the
+                        diligent process we followed while providing IT Staffing
+                        services for the City of Jacksonville. Our experience in
+                        IT Staff Augmentation services was used to deliver
+                        services to the City of Jacksonville. More than a dozen
+                        positions including staff for SQL DBA, System Admin, Dot
+                        Net/UI Developer, IT Specialist, Business Analyst, and
+                        SharePoint Admin/Developer were provided. We are still
+                        providing staff augmentation services to the City of
+                        Jacksonville.
+                      </p>
+                    </blockquote>
+                    <figcaption class="testimonial-author bg-white border p-3">
+                      <span class="d-block fs-5 text-dark"
+                        >City of Jacksonville</span
+                      >
+                      <span class="d-block small text-body-muted"></span>
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="testimonial-media position-relative">
+                    <img
+                      src="images/testimonial-4.png"
+                      width="600"
+                      height="420"
+                      loading="lazy"
+                      class="img-fluid w-100"
+                      alt="Client Name video testimonial"
+                    />
+                    <button
+                      type="button"
+                      class="btn-play"
+                      data-bs-toggle="modal"
+                      data-bs-target="#videoModal"
+                      data-video="https://youtu.be/ZP_vr6ooYuQ?si=k9f0zcg9BDkx_XnK"
+                      aria-label="Play Client Name’s video testimonial"
+                    >
+                      <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="stack-card">
+              <div class="row align-items-center gy-4">
+                <div class="col-12 col-lg-6 pe-lg-5">
+                  <figure class="mb-0">
+                    <span class="quote-mark font-heading" aria-hidden="true"
+                      >“</span
+                    >
+                    <blockquote class="text-body-muted mb-4">
+                      <p class="mb-0">
+                        We choose SGS through a rigorous purchasing process
+                        because we’re publicly funded, we need to examine our
+                        vendors and take a look at everything costs and
+                        abilities, and past success. We chose them not only for
+                        their abilities on projects in the past, but also
+                        because they’re great listeners. We know that they care
+                        about what the users think and what we want to get out
+                        of the products, and that’s a big help when you’re
+                        selecting something built on technology.
+                      </p>
+                    </blockquote>
+                    <figcaption class="testimonial-author bg-white border p-3">
+                      <span class="d-block fs-5 text-dark">Candace Moody </span>
+                      <span class="d-block small text-body-muted"
+                        >VP Communications, Career Source Northeast
+                        Florida</span
+                      >
+                    </figcaption>
+                  </figure>
+                </div>
+                <div class="col-12 col-lg-6">
+                  <div class="testimonial-media position-relative">
+                    <img
+                      src="images/Testmonial-banner-5.png"
+                      width="600"
+                      height="420"
+                      loading="lazy"
+                      class="img-fluid w-100"
+                      alt="Client Name video testimonial"
+                    />
+                    <button
+                      type="button"
+                      class="btn-play"
+                      data-bs-toggle="modal"
+                      data-bs-target="#videoModal"
+                      data-video="https://youtu.be/DY-OSTnVCHY?si=qb6olCtNMuzhq4Wh"
+                      aria-label="Play Client Name’s video testimonial"
+                    >
+                      <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- One shared video modal (outside the section and the cards) -->
+      <div
+        class="modal fade"
+        id="videoModal"
+        tabindex="-1"
+        aria-labelledby="videoModalTitle"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content bg-black border-0">
+            <div class="modal-header border-0 pb-0">
+              <h5 class="modal-title visually-hidden" id="videoModalTitle">
+                Video testimonial
+              </h5>
+              <button
+                type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <div class="ratio ratio-16x9">
+                <iframe
+                  id="videoFrame"
+                  src=""
+                  title="Video testimonial"
+                  allow="autoplay; encrypted-media; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- One shared video modal (kept outside the section so the stack's transforms can't affect it) -->
+      <div
+        class="modal fade"
+        id="videoModal"
+        tabindex="-1"
+        aria-labelledby="videoModalTitle"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content bg-black border-0">
+            <div class="modal-header border-0 pb-0">
+              <h5 class="modal-title visually-hidden" id="videoModalTitle">
+                Video testimonial
+              </h5>
+              <button
+                type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <div class="ratio ratio-16x9">
+                <iframe
+                  id="videoFrame"
+                  src=""
+                  title="Video testimonial"
+                  allow="autoplay; encrypted-media; fullscreen"
+                  allowfullscreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ INDUSTRIES WE SERVE ============ -->
+      <section
+        class="section section-dark industries text-white position-relative overflow-hidden"
+        aria-labelledby="industries-title"
+      >
+        <div class="container position-relative">
+          <div class="row align-items-center gy-5">
+            <div class="col-12 col-lg-6 pe-lg-5">
+              <h2 id="industries-title" class="section-title mb-3">
+                Industries <span class="text-accent-light">We Serve</span>
+              </h2>
+              <p class="text-white-soft mb-4 we-serve-txt">
+                From government and healthcare to banking and utilities, SGS
+                delivers secure, scalable software that solves the real
+                challenges of each sector. With over 20 years of experience, we
+                understand the regulations, workflows and expectations that
+                shape your industry. We combine that domain knowledge with
+                AI-driven, data-informed engineering to modernize legacy
+                systems, automate manual processes and create digital
+                experiences that serve your customers, citizens and teams
+                better. Every solution is tailored to your needs and built on
+                ISO-certified standards for quality and security.
+              </p>
+              <a
+                href="#"
+                class="btn btn-brand d-inline-flex align-items-center gap-2"
+              >
+                Explore all products
+                <i
+                  class="fi fi-rr-arrow-small-right d-flex"
+                  aria-hidden="true"
+                ></i>
+              </a>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <ul class="row g-3 list-unstyled mb-0">
+                <li class="col-12 col-md-6">
+                  <div class="industry-tile h-100 p-3">
+                    <span class="industry-icon mb-3" aria-hidden="true"
+                      ><i class="fi fi-rr-dollar d-flex"></i
+                    ></span>
+                    <h3 class="industry-title mb-3">Banking &amp; Insurance</h3>
+                    <div class="link-learn-container">
+                      <button class="link-learn">Lear more</button>
+                      <i
+                        class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                  </div>
+                </li>
+                <li class="col-12 col-md-6">
+                  <div class="industry-tile h-100 p-3">
+                    <span class="industry-icon mb-3" aria-hidden="true"
+                      ><i class="fi fi-rr-stethoscope d-flex"></i
+                    ></span>
+                    <h3 class="industry-title mb-3">Healthcare</h3>
+                    <div class="link-learn-container">
+                      <button class="link-learn">Lear more</button>
+                      <i
+                        class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                  </div>
+                </li>
+                <li class="col-12 col-md-6">
+                  <div class="industry-tile h-100 p-3">
+                    <span class="industry-icon mb-3" aria-hidden="true"
+                      ><i class="fi fi-rr-leaf d-flex"></i
+                    ></span>
+                    <h3 class="industry-title mb-3">Energy &amp; Utilities</h3>
+                    <div class="link-learn-container">
+                      <button class="link-learn">Lear more</button>
+                      <i
+                        class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                  </div>
+                </li>
+                <li class="col-12 col-md-6">
+                  <div class="industry-tile h-100 p-3">
+                    <span class="industry-icon mb-3" aria-hidden="true"
+                      ><i class="fi fi-rr-bank d-flex"></i
+                    ></span>
+                    <h3 class="industry-title mb-3">Government &amp; Legal</h3>
+                    <div class="link-learn-container">
+                      <button class="link-learn">Lear more</button>
+                      <i
+                        class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                  </div>
+                </li>
+                <li class="col-12 col-md-6">
+                  <div class="industry-tile h-100 p-3">
+                    <span class="industry-icon mb-3" aria-hidden="true"
+                      ><i class="fi fi-rr-cube d-flex"></i
+                    ></span>
+                    <h3 class="industry-title mb-3">
+                      Consumer Goods &amp; Services
+                    </h3>
+                    <div class="link-learn-container">
+                      <button class="link-learn">Lear more</button>
+                      <i
+                        class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
+                        aria-hidden="true"
+                      ></i>
+                    </div>
+                  </div>
+                </li>
+                <li class="col-12 col-md-6">
+                  <div class="industry-tile h-100 p-3">
+                    <span class="industry-icon mb-3" aria-hidden="true"
+                      ><i class="fi fi-rr-video-camera d-flex"></i
+                    ></span>
+                    <h3 class="industry-title mb-3">
+                      Communication &amp; Media
+                    </h3>
+                    <a
+                      href="#"
+                      class="link-learn d-inline-flex align-items-center gap-2"
+                      >Learn more<span class="visually-hidden">
+                        about Communication &amp; Media</span
+                      >
+                      <i
+                        class="fi fi-rr-arrow-small-right d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ IMPACT IN NUMBERS ============ -->
+      <section class="section bg-white" aria-labelledby="impact-title">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <!-- Text first in source for heading order; shown on the right from lg up -->
+            <div class="col-12 col-lg-6 order-lg-2 ps-lg-4">
+              <h2 id="impact-title" class="section-title mb-3">
+                Our Impact in <span class="text-accent">Numbers</span>
+              </h2>
+              <p class="text-body-muted mb-0 we-serve-txt">
+                We combine the latest industry standards and rigorous end-to-end
+                quality testing with the expertise of qualified domain experts,
+                delivered through proven Agile and Waterfall methodologies.
+                Transparency guides everything we do: a strategy tailored to
+                every client, open communication at each stage and a dedicated
+                point of contact for every project. Backed by strategic
+                partnerships with technology leaders like Microsoft, IBM and
+                ServiceNow, deep technical expertise and a customer-centric
+                approach, we deliver award-winning solutions you can rely on.
+              </p>
+            </div>
+            <div class="col-12 col-lg-6 order-lg-1">
+              <div class="row g-4">
+                <div class="col-6">
+                  <div class="stat h-100 pb-3">
+                    <p class="stat-num mb-1">95%</p>
+                    <p class="text-body-muted mb-0">Customer Satisfaction</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat h-100 pb-3">
+                    <p class="stat-num mb-1">86+</p>
+                    <p class="text-body-muted mb-0">Awesome Clients</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat h-100 pb-3">
+                    <p class="stat-num mb-1">644+</p>
+                    <p class="text-body-muted mb-0">Projects Completed</p>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="stat h-100 pb-3">
+                    <p class="stat-num mb-1">12+</p>
+                    <p class="text-body-muted mb-0">
+                      Certifications &amp; Collaborations
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ORGANIZATIONS THAT TRUST SGS ============ -->
+      <section class="section bg-soft" aria-labelledby="orgs-title">
+        <div class="container">
+          <h2 id="orgs-title" class="section-title mb-2">
+            Organizations That <span class="text-accent">Trust SGS</span>
+          </h2>
+          <p class="lead-text text-body-muted mb-4 mb-lg-5">
+            We don’t just deliver software. We stay beside our clients at every
+            stage of their journey.
+          </p>
+
+          <ul class="row g-0 list-unstyled mb-0 org-grid bg-white">
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/State-of-florida.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="State of Florida seal"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/State-of-texas.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="State of Texas logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/Sate-of-michigan.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="State of Michigan logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/State-of-south-carloina.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="State of South Carolina logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/Citites-counties.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="Cities &amp; County Governments logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/national-park.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="National Park Service arrowhead emblem"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/State-of-virginia.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="State of Virginia logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/Raymond-james.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="Raymond James logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/National-mediation-board.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="Government agency seal"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/jaxport.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="JAXPORT logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/JAA.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="Jacksonville Aviation Authority (JAA) logo"
+              />
+            </li>
+            <li class="col-6 col-md-4 col-lg-2 org-cell">
+              <img
+                src="images/Organization-logos/Florida-blue.png"
+                width="178"
+                height="134"
+                class="img-fluid"
+                alt="Florida Blue logo"
+              />
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============ CTA: READY TO START ============ -->
+      <section
+        class="section section-dark cta position-relative overflow-hidden"
+        aria-labelledby="cta-title"
+      >
+        <div class="container position-relative">
+          <div class="cta-card text-center text-white px-3 py-5 px-md-5">
+            <h2 id="cta-title" class="cta-title mb-3">
+              Ready to Start Your Project?
+            </h2>
+            <p class="text-white-soft mx-auto mb-4 cta-text">
+              Have an idea, a challenge, or a goal in mind? Let’s turn it into
+              something real. Tell us what you’re building, and our team will
+              get back to you within 24 hours with clear next steps, no pressure
+              and no jargon.
+            </p>
+            <a href="#contact" class="btn btn-brand"
+              >Book a Free Consultation</a
+            >
+          </div>
+        </div>
       </section>
     </main>
-    <script src="/scripts/main.js" defer></script>
+
+    <!-- ============ CONTACT (page footer) ============ -->
+    <footer
+      id="contact"
+      class="section bg-soft"
+      aria-labelledby="contact-title"
+    >
+      <div class="container">
+        <div class="contact-card position-relative overflow-hidden text-white">
+          <img
+            src="images/contact-form-bg.png"
+            width="1470"
+            height="860"
+            class="contact-bg"
+            alt="City skyline at dusk overlaid with glowing network lines"
+          />
+
+          <div
+            class="row g-4 position-relative align-items-center p-3 p-md-4 p-lg-5"
+          >
+            <div class="col-12 col-lg-6 pe-lg-5">
+              <h2 id="contact-title" class="section-title text-white mb-3">
+                Let’s Talk About Your
+                <span class="text-accent-light d-lg-block">Project</span>
+              </h2>
+              <p class="text-white-soft mb-5">
+                Share your vision for your next projects with us now. Please
+                contact us for basic questions. we’re here to help!
+              </p>
+
+              <p class="fw-bold mb-3">Follow us on Social Media</p>
+              <ul class="list-unstyled d-flex flex-wrap gap-3 mb-4">
+                <li>
+                  <a href="#" class="social-btn" aria-label="SGS on LinkedIn"
+                    ><i
+                      class="fi fi-brands-linkedin d-flex"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" class="social-btn" aria-label="SGS on X"
+                    ><i
+                      class="fi fi-brands-twitter-alt d-flex"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" class="social-btn" aria-label="SGS on Instagram"
+                    ><i
+                      class="fi fi-brands-instagram d-flex"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" class="social-btn" aria-label="SGS on Facebook"
+                    ><i
+                      class="fi fi-brands-facebook d-flex"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" class="social-btn" aria-label="SGS on YouTube"
+                    ><i
+                      class="fi fi-brands-youtube d-flex"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" class="social-btn" aria-label="SGS on Pinterest"
+                    ><i
+                      class="fi fi-brands-pinterest d-flex"
+                      aria-hidden="true"
+                    ></i
+                  ></a>
+                </li>
+              </ul>
+
+              <address class="mb-0">
+                <p class="mb-2">
+                  <span class="fw-bold">Email Address :</span>
+                  <a
+                    class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                    href="mailto:info@sgstechnologies.net"
+                    >info@sgstechnologies.net</a
+                  >
+                </p>
+                <p class="mb-2">
+                  <span class="fw-bold">Phone Number :</span>
+                  <a
+                    class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                    href="tel:+19043324534"
+                    >(904) 332-4534</a
+                  >
+                </p>
+                <p class="mb-0">
+                  <span class="fw-bold">Fax :</span> (904) 687-0178
+                </p>
+              </address>
+            </div>
+
+            <div class="col-12 col-lg-6">
+              <form
+                class="contact-form text-dark p-3 p-md-4"
+                action="#"
+                method="post"
+              >
+                <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <label for="firstName" class="form-label fw-bold"
+                      >First Name
+                      <span class="text-required" aria-hidden="true"
+                        >*</span
+                      ></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="firstName"
+                      name="first_name"
+                      placeholder="Enter First Name"
+                      autocomplete="given-name"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="lastName" class="form-label fw-bold"
+                      >Last Name
+                      <span class="text-required" aria-hidden="true"
+                        >*</span
+                      ></label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="lastName"
+                      name="last_name"
+                      placeholder="Enter Last Name"
+                      autocomplete="family-name"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="phone" class="form-label fw-bold"
+                      >Phone Number
+                      <span class="text-required" aria-hidden="true"
+                        >*</span
+                      ></label
+                    >
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      name="phone"
+                      placeholder="Enter Phone Number"
+                      autocomplete="tel"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="email" class="form-label fw-bold"
+                      >Work Email
+                      <span class="text-required" aria-hidden="true"
+                        >*</span
+                      ></label
+                    >
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      name="email"
+                      placeholder="Enter Work Email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="company" class="form-label fw-bold"
+                      >Company Name</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="company"
+                      name="company"
+                      placeholder="Enter Company Name"
+                      autocomplete="organization"
+                    />
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <label for="location" class="form-label fw-bold"
+                      >State / Location</label
+                    >
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="location"
+                      name="location"
+                      placeholder="Enter State / Location"
+                      autocomplete="address-level1"
+                    />
+                  </div>
+                  <div class="col-12">
+                    <label for="message" class="form-label fw-bold"
+                      >How can we help you?</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="message"
+                      name="message"
+                      rows="5"
+                      placeholder="Write your message here..."
+                    ></textarea>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-brand w-100">
+                      Submit form
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ============ VIDEO MODAL (opened by the testimonial play button) ============ -->
+    <div
+      class="modal fade"
+      id="videoModal"
+      tabindex="-1"
+      aria-labelledby="videoModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="videoModalTitle">
+              Rudy Jamison’s testimonial
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body p-0">
+            <!-- Replace with the real video embed -->
+            <div class="ratio ratio-16x9">
+              <img
+                src="https://placehold.co/1280x720"
+                width="1280"
+                height="720"
+                class="object-fit-cover"
+                alt="Video placeholder for Rudy Jamison’s client testimonial"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="scripts/main.js"></script>
   </body>
 </html>
