@@ -30,7 +30,8 @@
   /* Shape & layout */
   --radius: 12px;
   --radius-lg: 16px;
-  --container-max: 1470px;
+  --container-max: 1320px; /* widest the content gets */
+  --container-gutter: clamp(1rem, 3vw, 2rem);
   --section-py: clamp(3rem, 2rem + 4vw, 6rem);
   --nav-height: 72px;
 
@@ -40,8 +41,12 @@
   --bs-body-color: var(--text);
   --bs-border-color: var(--border);
   --bs-link-color-rgb: 196, 74, 36;
-  --container-max: 1320px; /* widest the content gets */
-  --container-gutter: clamp(1rem, 3vw, 2rem);
+
+  /* Contact us page tokens */
+  --hero-dark: #121427; /* contact hero background */
+  --text-subtle: #6c6c6c; /* inactive office tab text */
+  --border-card: #e9e9e9; /* office tab border */
+  --contact-gutter: clamp(1rem, 4vw, 2rem); /* contact page container side gap */
 }
 
 /* ---------- Base ---------- */
@@ -49,15 +54,6 @@ body {
   font-family: var(--font-body);
   color: var(--text);
   line-height: 1.6;
-}
-
-@media (min-width: 1200px) {
-  .container {
-    max-width: min(
-      var(--container-max),
-      84vw
-    ); /* keeps the wireframe's ~76% content width */
-  }
 }
 
 :focus-visible {
@@ -99,9 +95,7 @@ a {
 .font-heading {
   font-family: var(--font-heading);
 }
-.text-accent {
-  color: var(--primary);
-}
+.text-accent,
 .text-accent-light {
   color: var(--primary);
 }
@@ -609,11 +603,6 @@ blockquote p {
   animation-play-state: paused;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .marquee__track {
-    animation: none;
-  }
-}
 .card-stack {
   display: grid;
 }
@@ -645,15 +634,7 @@ blockquote p {
   pointer-events: none;
 }
 
-/* Contact-us page layout */
-
 /* ---------- Responsive tweaks ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .stack-card {
-    transition: none;
-  }
-}
 
 @media (max-width: 991.98px) {
   .site-nav .navbar-collapse {
@@ -673,8 +654,257 @@ blockquote p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation: none;
+  }
+  .stack-card,
   .carousel-item,
   .modal.fade .modal-dialog {
     transition: none;
+  }
+}
+
+/* =========================================================
+   Contact us page  (<body class="page-contact">)
+   Scoped with :where() so specificity matches the old internal
+   <style> and nothing here leaks onto index.html.
+   Shared classes (.section, .section-title, .contact-card,
+   .contact-form, .social-btn, .btn-brand, ...) stay above.
+   ========================================================= */
+body.page-contact {
+  line-height: 1.5;
+}
+
+:where(.page-contact) {
+  /* ----- Page resets ----- */
+  & img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  & h1,
+  & h2,
+  & h3,
+  & p,
+  & ul,
+  & ol,
+  & address {
+    margin: 0;
+  }
+  & h1,
+  & h2,
+  & h3 {
+    text-wrap: balance;
+  }
+  & a {
+    color: inherit;
+  }
+  & button,
+  & input,
+  & textarea {
+    font: inherit;
+    color: inherit;
+  }
+  & :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+  .container {
+    width: min(100% - 2 * var(--contact-gutter), var(--container-max));
+  }
+
+  /* ----- Hero / page banner ----- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(3rem, 10vw, 12.125rem) clamp(3rem, 6vw, 7.5rem);
+    overflow: hidden;
+    color: #fff;
+    background: var(--hero-dark) url("../assets/hero-bg.svg") center / cover
+      no-repeat;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: linear-gradient(
+      266.65deg,
+      rgb(0 0 0 / 0.34) 3%,
+      var(--hero-dark) 58.4%
+    );
+  }
+  .hero__photo {
+    position: absolute;
+    inset-block: 0.85rem 0;
+    inset-inline-end: 0;
+    z-index: -3;
+    inline-size: 100%;
+    block-size: 98%;
+    object-fit: cover;
+    opacity: 0.4;
+  }
+  .hero__glow {
+    display: none;
+  }
+  .hero__title {
+    font-size: clamp(2rem, 2.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.62;
+  }
+  .hero__title::after {
+    content: "";
+    display: block;
+    inline-size: min(100%, 21.75rem);
+    block-size: 0.364rem;
+    background: var(--primary);
+  }
+  .hero__lead {
+    max-inline-size: 50.9rem;
+    font-size: clamp(1.0625rem, 1.25vw, 1.5rem);
+    padding-top: 20px;
+  }
+
+  /* ----- Breadcrumb ----- */
+  .breadcrumb {
+    margin-block-start: 2rem;
+  }
+  .breadcrumb__list {
+    display: inline-flex;
+    align-items: center;
+    min-inline-size: min(100%, 15.2rem);
+    padding: 0.55rem 1.4rem;
+    font-size: 1rem;
+    line-height: 1.752;
+    border-radius: 1.42rem;
+  }
+  .breadcrumb__link {
+    color: var(--primary);
+  }
+  .breadcrumb__item + .breadcrumb__item::before {
+    content: "/";
+    margin-inline: 0.35em;
+  }
+
+  /* ----- Offices: map panels ----- */
+  .offices__maps {
+    min-block-size: 18rem;
+    width: 50%;
+  }
+  .offices__panel {
+    block-size: 100%;
+  }
+  .offices__panel iframe {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 18rem;
+    border: 0;
+    border-radius: 1.125rem;
+  }
+
+  /* ----- Offices: tab buttons ----- */
+  .offices__list {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+  }
+  .office {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    inline-size: 100%;
+    min-block-size: 14.125rem;
+    padding: clamp(1rem, 1.6vw, 1.625rem);
+    text-align: start;
+    color: var(--text-subtle);
+    background: #fff;
+    border: 1px solid var(--border-card);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .office + .office {
+    border-block-start: 0;
+  }
+  .office:hover:not([aria-selected="true"]) {
+    background: #fff7f5;
+  }
+  .office[aria-selected="true"] {
+    color: #fff;
+    background: var(--primary);
+  }
+  .office__content > span {
+    display: block;
+  }
+  .office__city {
+    font-weight: bold;
+    font-family: var(--font-heading);
+    font-size: 32px;
+    color: var(--text);
+  }
+  .office[aria-selected="true"] .office__city,
+  .office[aria-selected="true"] .office__phone strong {
+    color: #fff;
+  }
+  /* the shape SVGs are orange: turn the active one white */
+  .office[aria-selected="true"] .office__shape {
+    filter: brightness(0) invert(1);
+  }
+
+  /* ----- ≥ 1024px ----- */
+  @media (min-width: 64em) {
+    .hero {
+      min-block-size: clamp(30rem, 35.8vw, 42.9rem);
+    }
+    .hero__photo {
+      inline-size: 59.7%;
+      opacity: 1;
+    }
+    /* offices: map left, list right */
+    .offices__body {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+    }
+  }
+
+  /* ----- ≥ 1200px: decorative banner glow (desktop only) ----- */
+  @media (min-width: 75em) {
+    .hero__glow {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: block;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.3;
+      mix-blend-mode: difference;
+    }
+    .hero__glow-layer {
+      position: absolute;
+      inset-block-start: 491px;
+      inset-inline-start: 507px;
+      inline-size: 1808px;
+      block-size: 1343px;
+      background: url("../assets/hero-glow.png") center / cover no-repeat;
+      -webkit-mask: url("../assets/hero-glow-mask.svg") 660px 505px / 1219.62px
+        680.2px no-repeat;
+      mask: url("../assets/hero-glow-mask.svg") 660px 505px / 1219.62px 680.2px
+        no-repeat;
+      transform: translate(-50%, -50%) rotate(-28.02deg) skewX(4.17deg);
+    }
+  }
+
+  /* ----- Motion preferences ----- */
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    & *,
+    & *::before,
+    & *::after {
+      transition: none !important;
+    }
   }
 }
