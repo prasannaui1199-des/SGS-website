@@ -2,7 +2,7 @@
    SGS Landing Page – custom styles only
    (Bootstrap 5.3 utilities handle the rest)
    ========================================================= */
-
+@import url(./footer.css);
 /* ---------- Design tokens ---------- */
 :root {
   /* Colors */
@@ -40,6 +40,8 @@
   --bs-body-color: var(--text);
   --bs-border-color: var(--border);
   --bs-link-color-rgb: 196, 74, 36;
+  --container-max: 1320px; /* widest the content gets */
+  --container-gutter: clamp(1rem, 3vw, 2rem);
 }
 
 /* ---------- Base ---------- */
@@ -62,7 +64,25 @@ body {
   outline: 3px solid var(--secondary);
   outline-offset: 2px;
 }
-
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+.container,
+.container-sm,
+.container-md,
+.container-lg,
+.container-xl,
+.container-xxl {
+  --bs-gutter-x: var(
+    --container-gutter
+  ) !important; /* keeps .row and .col spacing in sync */
+  width: 100%;
+  max-width: var(--container-max) !important;
+  margin-inline: auto;
+  padding-inline: calc(var(--bs-gutter-x) * 0.5) !important;
+}
 .skip-link {
   position: absolute;
   top: 0.5rem;
@@ -109,7 +129,7 @@ a {
 .section-title {
   font-family: var(--font-heading);
   font-size: var(--fs-h2);
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.2;
 }
 
@@ -183,6 +203,7 @@ a {
 .site-nav {
   border-radius: var(--radius-lg);
   box-shadow: 0 6px 24px rgba(85, 59, 133, 0.08);
+  padding: 16px 20px !important;
 }
 
 .site-logo {
@@ -512,13 +533,18 @@ blockquote p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 50px;
+  height: 50px;
   border-radius: var(--radius);
   background: #fff;
   color: var(--primary-strong);
   font-size: 1.125rem;
   text-decoration: none;
+  i {
+    font-size: 27px;
+    width: 27px;
+    height: 27px;
+  }
 }
 .social-btn:hover {
   background: var(--background);
@@ -619,13 +645,16 @@ blockquote p {
   pointer-events: none;
 }
 
+/* Contact-us page layout */
+
+/* ---------- Responsive tweaks ---------- */
+
 @media (prefers-reduced-motion: reduce) {
   .stack-card {
     transition: none;
   }
 }
 
-/* ---------- Responsive tweaks ---------- */
 @media (max-width: 991.98px) {
   .site-nav .navbar-collapse {
     border-top: 1px solid var(--border);

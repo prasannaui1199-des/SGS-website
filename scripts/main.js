@@ -97,3 +97,6 @@ videoModal.addEventListener("hidden.bs.modal", () => {
     // 2. duplicate that whole half once, so -50% lands exactly on the start
     addCopy(Array.from(track.children));
   })();
+
+  // Map Tab buttons
+

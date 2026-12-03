@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact us | SGS Technologies</title>
+    <meta
+      name="description"
+      content="Share your vision for your next projects with SGS Technologies. Find our offices and get in touch with the team closest to you."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Flaticon UIcons (regular rounded + brands) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700&family=Mukta:wght@400;500;800&family=Playfair+Display:wght@400;700;900&display=swap"
+    />
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <style>
+      /* =========================================================
+   SGS Technologies – Contact us page
+   Mobile-first, BEM naming, design tokens as custom properties
+   Design reference: 1920px Figma frame "Contact us Page"
+   ========================================================= */
+
+      /* ---------- Design tokens ---------- */
+      :root {
+        /* colour */
+        --color-brand: #e05d36;
+        --color-brand-hover: #c84a26;
+        --color-ink: #2c2c2c;
+        --color-ink-form: #1d1f21;
+        --color-muted: #6c6c6c;
+        --color-nav: #666;
+        --color-light: #ededed;
+        --color-border: #e0e0e5;
+        --color-border-card: #e9e9e9;
+        --color-placeholder: #9d9d9d;
+        --color-error: #d92d20;
+        --color-chip: #f6f3fd;
+        --color-hero: #121427;
+        --color-footer: #232323;
+        --color-footer-bar: #141414;
+        --color-footer-text: #d4d4d4;
+        --color-white: #fff;
+
+        /* type */
+        --font-body: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-nav: "Lato", system-ui, -apple-system, "Segoe UI", sans-serif;
+        --font-heading: "Playfair Display", Georgia, "Times New Roman", serif;
+
+        /* layout */
+        --container: 92rem; /* 1472px */
+        --gutter: clamp(1rem, 4vw, 2rem);
+        --header-gutter: clamp(1rem, 5.9vw, 7.0625rem); /* 113px at 1920 */
+
+        /* radii + shadow */
+        --radius-card: 1.25rem;
+        --radius-panel: 1rem;
+        --radius-field: 0.5rem;
+        --shadow-card: 0 1px 4px rgb(12 12 13 / 0.05);
+      }
+
+      /* ---------- Reset ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--color-ink);
+        background: var(--color-white);
+      }
+
+      img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+
+      h1,
+      h2,
+      h3,
+      p,
+      ul,
+      ol,
+      dl,
+      dd,
+      figure,
+      address {
+        margin: 0;
+      }
+
+      ul,
+      ol {
+        padding: 0;
+        list-style: none;
+      }
+
+      address {
+        font-style: normal;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      button,
+      input,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 3px;
+      }
+
+      h1,
+      h2,
+      h3 {
+        text-wrap: balance;
+      }
+
+      /* ---------- Utilities ---------- */
+      .container {
+        width: min(100% - 2 * var(--gutter), var(--container));
+        margin-inline: auto;
+      }
+
+      .accent {
+        color: var(--color-brand);
+      }
+
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .skip-link {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: 0;
+        z-index: 100;
+        padding: 0.75rem 1rem;
+        color: var(--color-white);
+        background: var(--color-brand);
+        translate: 0 -100%;
+      }
+
+      .skip-link:focus {
+        translate: 0 0;
+      }
+
+      /* =========================================================
+   Hero / page banner
+   ========================================================= */
+      .hero {
+        position: relative;
+        isolation: isolate;
+        padding-block: clamp(3rem, 10vw, 12.125rem) clamp(3rem, 6vw, 7.5rem);
+        overflow: hidden;
+        color: var(--color-white);
+        background: var(--color-hero) url("assets/hero-bg.svg") center / cover
+          no-repeat;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -2;
+        background-image: linear-gradient(
+          266.65deg,
+          rgb(0 0 0 / 0.34) 3%,
+          var(--color-hero) 58.4%
+        );
+      }
+
+      .hero__photo {
+        position: absolute;
+        inset-block: 0.85rem 0;
+        inset-inline-end: 0;
+        z-index: -3;
+        inline-size: 100%;
+        block-size: 98%;
+        object-fit: cover;
+        opacity: 0.4;
+      }
+
+      .hero__glow {
+        display: none;
+      }
+
+      .hero__title {
+        font-family: var(--font-nav);
+        font-size: clamp(2rem, 2.5vw, 3rem);
+        font-weight: 800;
+        line-height: 1.62;
+      }
+
+      .hero__title::after {
+        content: "";
+        display: block;
+        inline-size: min(100%, 21.75rem);
+        block-size: 0.364rem;
+        background: var(--color-brand);
+      }
+
+      .hero__lead {
+        max-inline-size: 50.9rem;
+        font-size: clamp(1.0625rem, 1.25vw, 1.5rem);
+        padding-top: 20px;
+      }
+
+      .breadcrumb {
+        margin-block-start: 2rem;
+      }
+
+      .breadcrumb__list {
+        display: inline-flex;
+        align-items: center;
+        min-inline-size: min(100%, 15.2rem);
+        padding: 0.55rem 1.4rem;
+        font-family: var(--font-nav);
+        font-size: 1rem;
+        line-height: 1.752;
+        border-radius: 1.42rem;
+      }
+
+      .breadcrumb__link {
+        color: var(--color-brand);
+      }
+
+      .breadcrumb__item + .breadcrumb__item::before {
+        content: "/";
+        margin-inline: 0.35em;
+      }
+
+      /* =========================================================
+   Contact card
+   ========================================================= */
+      .contact {
+        margin-block-start: clamp(2rem, 3.1vw, 3.75rem);
+      }
+
+      .contact__card {
+        position: relative;
+        isolation: isolate;
+        display: grid;
+        gap: 2rem;
+        padding: clamp(1rem, 1.9vw, 2.25rem);
+        color: var(--color-white);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        overflow: hidden;
+      }
+
+      /* photo + dark scrim behind the card */
+      .contact__card::before,
+      .contact__card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+      }
+
+      .contact__card::before {
+        background: url("assets/contact-card-bg.png") center / cover no-repeat;
+        opacity: 0.8;
+      }
+
+      .contact__card::after {
+        background: rgb(0 0 0 / 0.55);
+      }
+
+      .contact__info {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(2rem, 3.2vw, 3.875rem);
+      }
+
+      .contact__intro {
+        display: grid;
+        gap: 0.5rem;
+      }
+
+      .contact__title {
+        font-family: var(--font-heading);
+        font-size: clamp(1.9rem, 2.6vw, 3.125rem);
+        font-weight: 700;
+        line-height: normal;
+      }
+
+      .contact__text {
+        font-weight: 500;
+        font-size: clamp(1.0625rem, 1.15vw, 1.375rem);
+        line-height: 1.636;
+        color: var(--color-light);
+      }
+
+      .contact__details {
+        display: grid;
+        gap: 1.875rem;
+      }
+
+      .contact__subtitle {
+        margin-block-end: 1.5rem;
+        font-size: clamp(1.0625rem, 1.15vw, 1.375rem);
+        font-weight: 700;
+        line-height: normal;
+      }
+
+      .contact__list {
+        display: grid;
+        gap: 1rem;
+        font-size: clamp(1rem, 1.15vw, 1.375rem);
+      }
+
+      .contact__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.625rem;
+      }
+
+      .contact__row dt {
+        font-weight: 700;
+      }
+
+      .contact__row dd {
+        font-weight: 600;
+        line-height: 2;
+        color: var(--color-light);
+      }
+
+      /* ----- Social chips ----- */
+      .social {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem clamp(1rem, 1.35vw, 1.625rem);
+      }
+
+      .social__link {
+        display: grid;
+        place-items: center;
+        inline-size: 3.125rem;
+        block-size: 3.125rem;
+        background: var(--color-chip);
+        border-radius: 0.625rem;
+        transition: transform 0.2s ease;
+      }
+
+      .social__link:hover {
+        transform: translateY(-2px);
+      }
+
+      .social__icon {
+        position: relative;
+        display: block;
+        inline-size: 1.625rem;
+        block-size: 1.625rem;
+        overflow: clip;
+      }
+
+      .social__icon img {
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        max-inline-size: none;
+      }
+
+      /* these glyphs are exported with built-in padding in the Figma file */
+      .social__icon .social__img--facebook {
+        inset-block: 0.3%;
+      }
+
+      .social__icon .social__img--youtube {
+        inset-block: 14.77%;
+        block-size: auto;
+      }
+
+      .social__icon .social__img--pinterest {
+        inset-inline: 0.08%;
+        inline-size: auto;
+      }
+
+      /* ----- Form panel ----- */
+      .form {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        padding: clamp(1rem, 1.7vw, 2rem);
+        color: var(--color-ink-form);
+        background: linear-gradient(to bottom, #f9f5ff, #fff7f5);
+        border-radius: var(--radius-panel);
+      }
+
+      .form__grid {
+        display: grid;
+        gap: 1.75rem 1.25rem;
+      }
+
+      .form__field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+        min-inline-size: 0;
+      }
+
+      .form__label {
+        font-size: 1.25rem;
+        font-weight: 700;
+        line-height: normal;
+      }
+
+      .form__required {
+        color: var(--color-error);
+      }
+
+      .form__control {
+        inline-size: 100%;
+        padding: 0.875rem;
+        font-size: 1.125rem;
+        line-height: normal;
+        background: var(--color-white);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-field);
+      }
+
+      .form__control::placeholder {
+        color: var(--color-placeholder);
+        opacity: 1;
+      }
+
+      .form__control:focus-visible {
+        outline-offset: 0;
+        border-color: var(--color-brand);
+      }
+
+      .form__control--textarea {
+        min-block-size: 11.9375rem;
+        resize: vertical;
+      }
+
+      /* =========================================================
+   Offices
+   ========================================================= */
+      /* Map panels */
+      .offices__maps {
+        min-block-size: 18rem;
+        width: 50%;
+      }
+
+      .offices__panel {
+        block-size: 100%;
+      }
+
+      .offices__panel[hidden] {
+        display: none;
+      }
+
+      .offices__panel iframe {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+        min-block-size: 18rem;
+        border: 0;
+        border-radius: 1.125rem;
+      }
+
+      /* Tab buttons */
+      .offices__list {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .office {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 1.25rem;
+        inline-size: 100%;
+        min-block-size: 14.125rem;
+        padding: clamp(1rem, 1.6vw, 1.625rem);
+        font: inherit;
+        text-align: start;
+        color: var(--color-muted);
+        background: var(--color-white);
+        border: 1px solid var(--color-border-card);
+        cursor: pointer;
+        transition:
+          background-color 0.2s ease,
+          color 0.2s ease;
+      }
+
+      .office + .office {
+        border-block-start: 0;
+      }
+
+      .office:hover:not([aria-selected="true"]) {
+        background: #fff7f5;
+      }
+
+      .office[aria-selected="true"] {
+        color: var(--color-white);
+        background: var(--color-brand);
+      }
+
+      .office__content > span {
+        display: block;
+      }
+      .office__city {
+        font-weight: bold;
+        font-family: var(--font-heading);
+        font-size: 32px;
+        color: #2c2c2c;
+      }
+      .office[aria-selected="true"] .office__city,
+      .office[aria-selected="true"] .office__phone strong {
+        color: var(--color-white);
+      }
+
+      /* the shape SVGs are orange: turn the active one white */
+      .office[aria-selected="true"] .office__shape {
+        filter: brightness(0) invert(1);
+      }
+
+      /* =========================================================
+   ≥ 768px — tablet
+   ========================================================= */
+      @media (min-width: 48em) {
+        .form__grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .form__field--full {
+          grid-column: 1 / -1;
+        }
+
+        .site-footer__nav {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      /* =========================================================
+   ≥ 1024px — desktop
+   ========================================================= */
+      @media (min-width: 64em) {
+        /* header: logo | centred nav | actions */
+        .site-header__inner {
+          display: grid;
+          grid-template-columns: 1fr auto 1fr;
+          padding-block: 0;
+        }
+
+        .nav {
+          order: 0;
+          inline-size: auto;
+          overflow: visible;
+        }
+
+        .nav__list {
+          gap: clamp(1.5rem, 2.24vw, 2.69rem);
+        }
+
+        .site-header__actions {
+          justify-self: end;
+        }
+
+        /* hero */
+        .hero {
+          min-block-size: clamp(30rem, 35.8vw, 42.9rem);
+        }
+
+        .hero__photo {
+          inline-size: 59.7%;
+          opacity: 1;
+        }
+
+        /* contact card: info left, form right */
+        .contact__card {
+          grid-template-columns: minmax(0, 627fr) minmax(0, 727fr);
+          align-items: center;
+          justify-content: space-between;
+          gap: 2.875rem;
+        }
+
+        .contact__info {
+          align-self: start;
+        }
+
+        .form {
+          align-self: stretch;
+        }
+
+        /* offices: map left, list right */
+        .offices__body {
+          display: flex;
+          justify-content: center;
+          gap: 24px;
+        }
+
+        .office__card {
+          block-size: 14.125rem;
+        }
+
+        /* footer: brand + four menu columns */
+        .site-footer__inner {
+          grid-template-columns: 1.5fr 4fr;
+          gap: 2rem clamp(1.5rem, 3vw, 4rem);
+          padding-block: 3.75rem 3rem;
+        }
+
+        .site-footer__nav {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .site-footer__social {
+          grid-column: 2;
+          justify-self: end;
+        }
+      }
+
+      /* =========================================================
+   ≥ 1200px — decorative banner glow (desktop only)
+   ========================================================= */
+      @media (min-width: 75em) {
+        .hero__glow {
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          display: block;
+          overflow: hidden;
+          pointer-events: none;
+          opacity: 0.3;
+          mix-blend-mode: difference;
+        }
+
+        .hero__glow-layer {
+          position: absolute;
+          inset-block-start: 491px;
+          inset-inline-start: 507px;
+          inline-size: 1808px;
+          block-size: 1343px;
+          background: url("assets/hero-glow.png") center / cover no-repeat;
+          -webkit-mask: url("assets/hero-glow-mask.svg") 660px 505px / 1219.62px
+            680.2px no-repeat;
+          mask: url("assets/hero-glow-mask.svg") 660px 505px / 1219.62px 680.2px
+            no-repeat;
+          transform: translate(-50%, -50%) rotate(-28.02deg) skewX(4.17deg);
+        }
+      }
+
+      /* ---------- Motion preferences ---------- */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <header class="site-header pt-3 position-fixed">
+      <div class="container">
+        <nav
+          class="navbar navbar-expand-lg bg-white site-nav px-3"
+          aria-label="Main navigation"
+        >
+          <a class="navbar-brand py-1" href="#">
+            <img
+              src="./images/SGS_LOGO.png"
+              width="170"
+              height="56"
+              alt="SGS – Value. Innovation. Experience."
+              class="site-logo"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="fi fi-rr-menu-burger fs-4 d-flex" aria-hidden="true"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-lg-auto gap-lg-3 py-3 py-lg-0">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  What we do
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <!-- Submenu items are not defined in the wireframe -->
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Who we are
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Insights
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Careers</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">Contactus</a>
+              </li>
+            </ul>
+
+            <a
+              href="#contact"
+              class="btn btn-brand d-inline-flex align-items-center gap-2 mb-3 mb-lg-0"
+            >
+              <i class="fi fi-rr-phone-call d-flex" aria-hidden="true"></i>
+              Let’s Talk
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- ============ Page banner ============ -->
+      <section class="hero" aria-labelledby="page-title">
+        <img
+          class="hero__photo"
+          src="images/Contact-us-banner-bg.jpg"
+          alt=""
+          width="1148"
+          height="673"
+        />
+        <div class="hero__glow" aria-hidden="true">
+          <div class="hero__glow-layer"></div>
+        </div>
+
+        <div class="container hero__content">
+          <h1 class="hero__title" id="page-title">Contact us</h1>
+          <p class="hero__lead">
+            Work with the sharpest minds in digital marketing. Let your brand
+            shine with creative brilliance - without missing a beat. Discover
+            the SGS difference today!
+          </p>
+
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol class="breadcrumb__list">
+              <li class="breadcrumb__item">
+                <a class="breadcrumb__link" href="index.html">Home</a>
+              </li>
+              <li class="breadcrumb__item" aria-current="page">Contact us</li>
+            </ol>
+          </nav>
+        </div>
+      </section>
+
+      <!-- ============ CONTACT FORM ============ -->
+      <section
+        id="contact"
+        class="section bg-soft"
+        aria-labelledby="contact-title"
+      >
+        <div class="container">
+          <div
+            class="contact-card position-relative overflow-hidden text-white"
+          >
+            <img
+              src="images/contact-form-bg.png"
+              width="1470"
+              height="860"
+              class="contact-bg"
+              alt="City skyline at dusk overlaid with glowing network lines"
+            />
+
+            <div
+              class="row g-4 position-relative align-items-center p-3 p-md-4 p-lg-5"
+            >
+              <div class="col-12 col-lg-6 pe-lg-5">
+                <h2 id="contact-title" class="section-title text-white mb-3">
+                  Let’s Talk About Your
+                  <span class="text-accent-light d-lg-block">Project</span>
+                </h2>
+                <p class="text-white-soft mb-5">
+                  Share your vision for your next projects with us now. Please
+                  contact us for basic questions. we’re here to help!
+                </p>
+
+                <p class="fw-bold mb-3">Follow us on Social Media</p>
+                <ul class="list-unstyled d-flex flex-wrap gap-3 mb-4">
+                  <li>
+                    <a href="#" class="social-btn" aria-label="SGS on LinkedIn"
+                      ><i
+                        class="fi fi-brands-linkedin d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a href="#" class="social-btn" aria-label="SGS on X"
+                      ><i
+                        class="fi fi-brands-twitter-alt d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a href="#" class="social-btn" aria-label="SGS on Instagram"
+                      ><i
+                        class="fi fi-brands-instagram d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a href="#" class="social-btn" aria-label="SGS on Facebook"
+                      ><i
+                        class="fi fi-brands-facebook d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a href="#" class="social-btn" aria-label="SGS on YouTube"
+                      ><i
+                        class="fi fi-brands-youtube d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </li>
+                  <li>
+                    <a href="#" class="social-btn" aria-label="SGS on Pinterest"
+                      ><i
+                        class="fi fi-brands-pinterest d-flex"
+                        aria-hidden="true"
+                      ></i
+                    ></a>
+                  </li>
+                </ul>
+
+                <address class="mb-0">
+                  <p class="mb-2">
+                    <span class="fw-bold">Email Address :</span>
+                    <a
+                      class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                      href="mailto:info@sgstechnologies.net"
+                      >info@sgstechnologies.net</a
+                    >
+                  </p>
+                  <p class="mb-2">
+                    <span class="fw-bold">Phone Number :</span>
+                    <a
+                      class="link-light link-underline-opacity-0 link-underline-opacity-100-hover"
+                      href="tel:+19043324534"
+                      >(904) 332-4534</a
+                    >
+                  </p>
+                  <p class="mb-0">
+                    <span class="fw-bold">Fax :</span> (904) 687-0178
+                  </p>
+                </address>
+              </div>
+
+              <div class="col-12 col-lg-6">
+                <form
+                  class="contact-form text-dark p-3 p-md-4"
+                  action="#"
+                  method="post"
+                >
+                  <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                      <label for="firstName" class="form-label fw-bold"
+                        >First Name
+                        <span class="text-required" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="firstName"
+                        name="first_name"
+                        placeholder="Enter First Name"
+                        autocomplete="given-name"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label for="lastName" class="form-label fw-bold"
+                        >Last Name
+                        <span class="text-required" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="lastName"
+                        name="last_name"
+                        placeholder="Enter Last Name"
+                        autocomplete="family-name"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label for="phone" class="form-label fw-bold"
+                        >Phone Number
+                        <span class="text-required" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="phone"
+                        name="phone"
+                        placeholder="Enter Phone Number"
+                        autocomplete="tel"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label for="email" class="form-label fw-bold"
+                        >Work Email
+                        <span class="text-required" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="email"
+                        name="email"
+                        placeholder="Enter Work Email"
+                        autocomplete="email"
+                        required
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label for="company" class="form-label fw-bold"
+                        >Company Name</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="company"
+                        name="company"
+                        placeholder="Enter Company Name"
+                        autocomplete="organization"
+                      />
+                    </div>
+                    <div class="col-12 col-md-6">
+                      <label for="location" class="form-label fw-bold"
+                        >State / Location</label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="location"
+                        name="location"
+                        placeholder="Enter State / Location"
+                        autocomplete="address-level1"
+                      />
+                    </div>
+                    <div class="col-12">
+                      <label for="message" class="form-label fw-bold"
+                        >How can we help you?</label
+                      >
+                      <textarea
+                        class="form-control"
+                        id="message"
+                        name="message"
+                        rows="5"
+                        placeholder="Write your message here..."
+                      ></textarea>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-brand w-100">
+                        Submit form
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ Offices ============ -->
+      <section
+        class="offices container section"
+        aria-labelledby="offices-title"
+      >
+        <header class="offices__header">
+          <h2 id="why-title" class="section-title mb-2">
+            Offices Around<span class="text-accent">the Globe</span>
+          </h2>
+          <p class="lead-text text-body-muted mb-4 mb-lg-5">
+            Find our offices and get in touch with the team closest to you.
+          </p>
+        </header>
+
+        <div class="offices__body">
+          <!-- Map panels -->
+          <div class="offices__maps">
+            <div
+              class="offices__panel"
+              role="tabpanel"
+              id="panel-jacksonville"
+              aria-labelledby="tab-jacksonville"
+            >
+              <iframe
+                title="Map of the SGS Technologies office in Jacksonville, Florida"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4240.437878942939!2d-81.58842460000001!3d30.2599639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88e5b5f67a2dfc1f%3A0xa51e21466822f41d!2sSGS%20Technologie%20LLC!5e1!3m2!1sen!2sin!4v1796275400050!5m2!1sen!2sin"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+
+            <div
+              class="offices__panel"
+              role="tabpanel"
+              id="panel-tallahassee"
+              aria-labelledby="tab-tallahassee"
+              hidden
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4231.209923005355!2d-84.2824476!3d30.4730026!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88ecf5ed3b5fe23f%3A0x7c832d00acb73e3d!2s2104%20Delta%20Way%20Ste%205%2C%20Tallahassee%2C%20FL%2032303%2C%20USA!5e1!3m2!1sen!2sin!4v1796279452267!5m2!1sen!2sin"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+
+            <div
+              class="offices__panel"
+              role="tabpanel"
+              id="panel-frisco"
+              aria-labelledby="tab-frisco"
+              hidden
+            >
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4112.660133085733!2d-96.8250498!3d33.0998191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864c3d2a052c56c7%3A0x5300f8f0a8d3dcf8!2s2591%20Dallas%20Pkwy%20Ste.%20300%2C%20Frisco%2C%20TX%2075034%2C%20USA!5e1!3m2!1sen!2sin!4v1796279547770!5m2!1sen!2sin"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="strict-origin-when-cross-origin"
+              ></iframe>
+            </div>
+            <div
+              class="offices__panel"
+              role="tabpanel"
+              id="panel-coimbatore"
+              aria-labelledby="tab-coimbatore"
+              hidden
+            >
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4818.728143300762!2d76.9413464!3d11.0256651!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba858e8e3085b63%3A0x902795ded64cf241!2sSGS%20Technologie!5e1!3m2!1sen!2sin!4v1796279598331!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div
+            class="offices__list"
+            role="tablist"
+            aria-label="SGS office locations"
+            aria-orientation="vertical"
+          >
+            <button
+              class="office"
+              type="button"
+              role="tab"
+              id="tab-jacksonville"
+              aria-controls="panel-jacksonville"
+              aria-selected="true"
+            >
+              <span class="office__content">
+                <span class="office__city">Jacksonville, Florida,USA</span>
+                <span class="office__address"
+                  >6817 Southpoint Parkway, Suite 2104, Jacksonville, FL -
+                  32216</span
+                >
+                <span class="office__phone"
+                  ><strong>Phone:</strong> (904) 332-4534</span
+                >
+              </span>
+              <img
+                class="office__shape"
+                src="images/florida-color-bg.svg"
+                alt=""
+                width="184"
+                height="172"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              class="office"
+              type="button"
+              role="tab"
+              id="tab-tallahassee"
+              aria-controls="panel-tallahassee"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span class="office__content">
+                <span class="office__city">Tallahassee, Florida,USA</span>
+                <span class="office__address"
+                  >2104 Delta Way, Suite 5,Tallahassee, FL 32303.</span
+                >
+                <span class="office__phone"
+                  ><strong>Phone:</strong> (850) 364-8807</span
+                >
+              </span>
+              <img
+                class="office__shape"
+                src="images/florida-color-bg.svg"
+                alt=""
+                width="184"
+                height="172"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              class="office"
+              type="button"
+              role="tab"
+              id="tab-frisco"
+              aria-controls="panel-frisco"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span class="office__content">
+                <span class="office__city">Frisco, Texas,USA</span>
+                <span class="office__address"
+                  >2591 Dallas Parkway, Suite 300,Frisco, TX 75034.</span
+                >
+                <span class="office__phone"
+                  ><strong>Phone:</strong> (469) 362-5454</span
+                >
+              </span>
+              <img
+                class="office__shape"
+                src="images/Texas-map.svg"
+                alt=""
+                width="184"
+                height="172"
+                loading="lazy"
+              />
+            </button>
+
+            <button
+              class="office"
+              type="button"
+              role="tab"
+              id="tab-coimbatore"
+              aria-controls="panel-coimbatore"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              <span class="office__content">
+                <span class="office__city">Coimbatore, Tamil Nadu, India</span>
+                <span class="office__address"
+                  >192, NSR Road, Saibaba Colony,Coimbatore - 641011,
+                  India.</span
+                >
+                <span class="office__phone"
+                  ><strong>Phone:</strong> +91-422-4385890</span
+                >
+              </span>
+              <img
+                class="office__shape office__shape--flipped"
+                src="images/Tamilnadu-map.svg"
+                alt=""
+                width="133"
+                height="175"
+                loading="lazy"
+              />
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer  -->
+    <footer class="footer-sec">
+      <div class="container">
+        <div class="footer-top pad-btwn">
+          <div class="col-lg-12 col-md-12 footer-row-1">
+            <div class="col-lg-3 col-md-3">
+              <img src="images/SGS_LOGO.png" />
+              <div class="addr-blk">
+                <p>
+                  9995 Gate Parkway N, Suite 400, <br />Jacksonville, FL 32246
+                </p>
+                <p>info@sgstechnologies.net</p>
+                <p>(904) 332-4534</p>
+              </div>
+              <div class="newsletter-blk">
+                <h4>Subscribe Newsletter</h4>
+                <span
+                  >Subscribe to our email newsletter for receiving latest news
+                  &amp; updates.</span
+                >
+                <form
+                  accept-charset="UTF-8"
+                  action="https://sgssite24.sgssys.info/global-capability-center#"
+                  enctype="multipart/form-data"
+                  method="post"
+                  id="news-letter-form"
+                  autocomplete="off"
+                  novalidate="novalidate"
+                >
+                  <fieldset class="fieldInput">
+                    <input
+                      class="form-input"
+                      name="news_letter_email"
+                      id="news_letter_email"
+                      type="email"
+                      placeholder="Your Email Address"
+                    />
+                  </fieldset>
+
+                  <div class="number-captcha-display-container">
+                    <div class="number-captcha-display">
+                      <div class="captcha-display" id="captcha-display">
+                        8 + 2
+                      </div>
+                      <span class="equal_symbol">=</span>
+                      <input
+                        class="form-input"
+                        name="captcha_input"
+                        id="captcha-input"
+                        type="text"
+                        placeholder="Enter answer"
+                        required=""
+                      />
+                      <p
+                        id="captcha-error-message"
+                        style="color: red; margin-top: 5px"
+                      ></p>
+                    </div>
+                    <div class="number-captcha-buttons">
+                      <button
+                        type="button"
+                        id="refresh-captcha"
+                        class="number-captcha-button"
+                        style="margin-top: 5px"
+                      >
+                        Refresh
+                      </button>
+                      <button class="number-captcha-button" type="submit">
+                        Subscribe
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Services</h4>
+              <ul>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/enterprise-application-development"
+                    >Enterprise Application Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/web_application_development"
+                    >Web Application Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/mobile-application-development"
+                    >Mobile Application Development</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/cloud-services"
+                    >Cloud Services</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/application-services-and-modernization"
+                    >Application Services &amp; Modernization</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/data-engineering"
+                    >Data Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/business-process-engineering"
+                    >Business Process Engineering</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Company</h4>
+              <ul>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/about-us">About Us</a>
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/all-blogs">Blogs</a>
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/testimonials"
+                    >Testimonials</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/careers">Careers</a>
+                  <span class="hire-box">We're Hiring</span>
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/contact-us"
+                    >Contact us</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Solutions</h4>
+              <ul>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/salesforce"
+                    >Salesforce</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/service-now"
+                    >ServiceNow</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/data-warehousing-and-bi"
+                    >Data Warehousing and BI</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/devops">DevOps</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Products</h4>
+              <ul>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#smart"
+                    >SMARTᵀᴹ</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#enotify"
+                    >eNotify</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#ewotc"
+                    >e-WOTC</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#idesk"
+                    >iDesk</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#ischeduler"
+                    >iScheduler</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#elc-intake"
+                    >ELC Intake</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#sureviewpro"
+                    >SureViewPro (CAST)</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/products#multi-tiered-support-system"
+                    >Multi-Tiered Support System</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/products#event-emergency-notification"
+                    >Event / Emergency Notifications</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#vendor-suite"
+                    >Vendor Suite</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 footer-row-2">
+            <div class="social-icons">
+              <a href="https://www.facebook.com/sgstechnologie/" target="_blank"
+                ><img
+                  src="./Global Capability Center _ SGS_files/facbook-icon.png"
+              /></a>
+              <a href="https://twitter.com/sgstechnologie" target="_blank"
+                ><img src="./Global Capability Center _ SGS_files/x-icon.png"
+              /></a>
+              <a
+                href="https://www.instagram.com/sgstechnologie/"
+                target="_blank"
+                ><img
+                  src="./Global Capability Center _ SGS_files/instagram-icon.png"
+              /></a>
+              <a
+                href="https://www.linkedin.com/authwall?trk=bf&amp;trkInfo=AQFMcKJHof8ZbQAAAW_2FccgXoXBlNrG_ndK-0X_DPKpvG-GXR3jm89BJjk69jweXmwE6Ai_X2-7l6yGRZOBhXLoGsLGZtO9Pse06MYkJ1GJ7dUxrg4EG6jpqh-CKUnGcddgCyw=&amp;originalReferer=&amp;sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fsgs-technologie"
+                target="_blank"
+                ><img
+                  src="./Global Capability Center _ SGS_files/linkedin-icon.png"
+              /></a>
+              <a
+                href="https://www.youtube.com/user/seomajesticpeople"
+                target="_blank"
+                ><img
+                  src="./Global Capability Center _ SGS_files/youtube-icon.png"
+              /></a>
+              <a
+                href="https://www.pinterest.com/sgstechnologie/"
+                target="_blank"
+                ><img
+                  src="./Global Capability Center _ SGS_files/pinterest-icon.png"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="m-0 text-secondary text-center">
+          Copyright © 2026 | SGS Technologies. All rights reserved.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+      (() => {
+        const tabs = [...document.querySelectorAll('.offices [role="tab"]')];
+
+        const select = (tab, moveFocus = false) => {
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute("aria-selected", active);
+            t.tabIndex = active ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden =
+              !active;
+          });
+          if (moveFocus) tab.focus();
+        };
+
+        tabs.forEach((tab, i) => {
+          tab.addEventListener("click", () => select(tab));
+          tab.addEventListener("keydown", (e) => {
+            const step = {
+              ArrowDown: 1,
+              ArrowRight: 1,
+              ArrowUp: -1,
+              ArrowLeft: -1,
+            }[e.key];
+            if (step) {
+              e.preventDefault();
+              select(tabs[(i + step + tabs.length) % tabs.length], true);
+            } else if (e.key === "Home") {
+              e.preventDefault();
+              select(tabs[0], true);
+            } else if (e.key === "End") {
+              e.preventDefault();
+              select(tabs[tabs.length - 1], true);
+            }
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
