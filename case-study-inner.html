@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>e-WOTC Case Study | SGS Technologies</title>
+    <meta
+      name="description"
+      content="e-WOTC: a web-based Work Opportunity Tax Credit application manager built by SGS Technologies."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+     <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@800&family=Lato:wght@400;500;700&family=Mukta:wght@400;500&family=Playfair+Display:wght@800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Flaticon UIcons (social icons) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css"
+    />
+    <link rel="stylesheet" href="styles/main.css" />
+  </head>
+
+  <body id="top">
+    <!-- ============ HEADER / NAVBAR ============ -->
+    <header class="site-header pt-3 position-fixed">
+      <div class="container">
+        <nav
+          class="navbar navbar-expand-lg bg-white site-nav px-3"
+          aria-label="Main navigation"
+        >
+          <a class="navbar-brand py-1" href="index.html">
+            <img
+              src="./images/SGS_LOGO.png"
+              width="170"
+              height="56"
+              alt="SGS – Value. Innovation. Experience."
+              class="site-logo"
+            />
+          </a>
+
+          <button
+            class="navbar-toggler border-0"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="fi fi-rr-menu-burger fs-4 d-flex" aria-hidden="true"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav mx-lg-auto gap-lg-3 py-3 py-lg-0">
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  What we do
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <!-- Submenu items are not defined in the wireframe -->
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Who we are
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item dropdown">
+                <a
+                  class="nav-link dropdown-toggle d-flex align-items-center gap-2"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  aria-expanded="false"
+                >
+                  Insights
+                  <i
+                    class="fi fi-rr-angle-small-down d-flex"
+                    aria-hidden="true"
+                  ></i>
+                </a>
+                <ul class="dropdown-menu">
+                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
+                </ul>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Careers</a></li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">Contactus</a>
+              </li>
+            </ul>
+
+            <a
+              href="#contact"
+              class="btn btn-brand d-inline-flex align-items-center gap-2 mb-3 mb-lg-0"
+            >
+              <i class="fi fi-rr-phone-call d-flex" aria-hidden="true"></i>
+              Let’s Talk
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ===== Hero ===== -->
+      <section class="case-hero" aria-labelledby="case-title">
+        <span class="case-hero__watermark" aria-hidden="true">CASE STUDY</span>
+
+        <div class="container container--wide">
+          <div class="row">
+            <div class="col-lg-6 case-hero__content">
+              <nav aria-label="Breadcrumb">
+                <ol class="breadcrumb case-hero__breadcrumb">
+                  <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                  <li class="breadcrumb-item">
+                    <a class="case-hero__crumb-current" href="case-study.html"
+                      >Case Studies</a
+                    >
+                  </li>
+                </ol>
+              </nav>
+
+              <hgroup class="case-hero__heading">
+                <h1 id="case-title" class="case-hero__title">e-WOTC</h1>
+                <p class="case-hero__subtitle">Work Opportunity Tax Credit</p>
+              </hgroup>
+
+              <p class="case-hero__lead">
+                The Work Opportunity Tax Credit(WOTC) is a federal tax credit
+                program intended to incentive employers to hire individuals from
+                targeted groups to help them re-enter the workforce. The
+                objective is to help targeted employees move from economic
+                dependency to self-sufficiency while Earning a steady income and
+                Becoming Contributing Tax Payers.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <figure class="case-hero__media">
+          <img
+            src="images/case-study-hero-img.png"
+            width="1000"
+            height="1000"
+            alt="The e-WOTC application shown on a smartphone and a tablet"
+          />
+        </figure>
+      </section>
+
+      <!-- ===== Client's Challenge ===== -->
+      <section
+        class="case-section case-section--first"
+        aria-labelledby="challenge-title"
+      >
+        <div class="container container--wide">
+          <header class="section-title flex-column">
+            <h2 id="challenge-title" class="section-title__text">
+              Client’s <span class="section-title__accent">Challenge</span>
+            </h2>
+            <img
+              class="section-title__line"
+              src="images/case-study-heading-underline.svg"
+              width="229"
+              height="10"
+              alt=""
+            />
+          </header>
+          <p class="case-section__text">
+            Employers need to apply for the WOTC program, and this takes a lot
+            of time. Filling out forms, sending in paperwork, and waiting for a
+            response requires additional resources, hence lowering productivity.
+            In addition to this, using traditional methods for WOTC
+            administration causes this complicated process to be even more
+            labor-intensive and error-ridden, making it difficult for companies
+            to submit the necessary documents within the 28-day period required
+            by the IRS. Filling out and tracking paperwork can seem to be a
+            daunting task, especially for companies with several new hires.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Our Solution ===== -->
+      <section class="case-section" aria-labelledby="solution-title">
+        <div class="container container--wide">
+          <header class="section-title flex-column">
+            <h2 id="solution-title" class="section-title__text">
+              Our <span class="section-title__accent">Solution</span>
+            </h2>
+            <img
+              class="section-title__line"
+              src="images/case-study-heading-underline.svg"
+              width="229"
+              height="10"
+              alt=""
+            />
+          </header>
+          <p class="case-section__text">
+            SGS Technologie has developed a web-based WOTC application manager
+            named e-WOTC, through which employers and consultants can apply for
+            the WOTC program. Manual applications received through mail can also
+            be easily entered into the system. Once the data has been submitted,
+            our application will generate the form in the prescribed manner. It
+            is a user role-based application, with each role having different
+            abilities. The roles can be categorized as internal users
+            (Administrator, Customer Specialists, Program Specialists, Research
+            Specialists, Out of State Specialists) and external users
+            (Employers, Consultants).
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Results & Business Impacts ===== -->
+      <section
+        class="case-section case-section--results"
+        aria-labelledby="results-title"
+      >
+        <div class="container container--wide">
+          <header class="section-title flex-column"">
+            <h2 id="results-title" class="section-title__text">
+              Results &amp;
+              <span class="section-title__accent">Business Impacts</span>
+            </h2>
+            <img
+              class="section-title__line"
+              src="images/case-study-heading-underline.svg"
+              width="229"
+              height="10"
+              alt=""
+            />
+          </header>
+          <p class="case-section__text">
+            The e-WOTC portal has made a clear, measurable difference in how
+            WOTC eligibility is verified. In states and counties that receive a
+            large number of applicants, evaluating each request by hand was
+            time-consuming and not entirely accurate, and benefits could
+            sometimes be awarded to the wrong employer. By automatically
+            verifying eligibility from the details submitted, the portal removes
+            that risk and speeds up decisions. It handles both in-state and
+            out-state requests in one place, and it categorizes and tracks the
+            number of applications made, approved, and denied, so agencies
+            always have an accurate picture of their workload. Interactive
+            dashboards give staff and employers real-time visibility, while
+            employers can also estimate their total tax savings before they
+            commit time to the process. Forms such as 8850 and 9061 are
+            generated automatically from the data entered by employers and
+            consultants, which cuts down paperwork and data-entry errors. The
+            system also produces the monthly and quarterly reports required by
+            the U.S. Department of Labor, including Certification Workload,
+            Target Group Information, Occupation Group Information, and Hourly
+            Wage Information Reports (ETA Form 9058), so compliance reporting no
+            longer demands extra effort. Finally, managers can set targets for
+            WOTC staff and monitor their performance, which improves
+            accountability and productivity. Together, these features have
+            simplified and streamlined the WOTC process, reducing errors and
+            processing time and helping agencies and employers get the most from
+            the program.
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Call to action ===== -->
+      <section class="cta" aria-labelledby="cta-title">
+        <div class="container container--wide">
+          <div class="cta__card">
+            <h2 id="cta-title" class="cta__title">
+              Ready to Start Your Project?
+            </h2>
+            <p class="cta__text">
+              Have an idea, a challenge, or a goal in mind? Let’s turn it into
+              something real. Tell us what you’re building, and our team will
+              get back to you within 24 hours with clear next steps, no pressure
+              and no jargon.
+            </p>
+           <a
+              class="btn btn-brand d-inline-flex align-items-center gap-2 mb-3 mb-lg-0"
+            >           
+             Book a Free Consultation
+            </a>
+          </div>
+          </div>
+        </div>
+      </section>
+    </main>
+   <!-- Footer  -->
+    <footer class="footer-sec">
+      <div class="container">
+        <div class="footer-top pad-btwn">
+          <div class="col-lg-12 col-md-12 footer-row-1">
+            <div class="col-lg-3 col-md-3">
+              <img src="images/SGS_LOGO_white.png" />
+              <div class="addr-blk">
+                <p>
+                  9995 Gate Parkway N, Suite 400, <br />Jacksonville, FL 32246
+                </p>
+                <p>info@sgstechnologies.net</p>
+                <p>(904) 332-4534</p>
+              </div>
+              <div class="newsletter-blk">
+                <h4>Subscribe Newsletter</h4>
+                <span
+                  >Subscribe to our email newsletter for receiving latest news
+                  &amp; updates.</span
+                >
+                <form
+                  accept-charset="UTF-8"
+                  action="https://sgssite24.sgssys.info/global-capability-center#"
+                  enctype="multipart/form-data"
+                  method="post"
+                  id="news-letter-form"
+                  autocomplete="off"
+                  novalidate="novalidate"
+                >
+                  <fieldset class="fieldInput">
+                    <input
+                      class="form-input"
+                      name="news_letter_email"
+                      id="news_letter_email"
+                      type="email"
+                      placeholder="Your Email Address"
+                    />
+                  </fieldset>
+
+                  <div class="number-captcha-display-container">
+                    <div class="number-captcha-display">
+                      <div class="captcha-display" id="captcha-display">
+                        8 + 2
+                      </div>
+                      <span class="equal_symbol">=</span>
+                      <input
+                        class="form-input"
+                        name="captcha_input"
+                        id="captcha-input"
+                        type="text"
+                        placeholder="Enter answer"
+                        required=""
+                      />
+                      <p
+                        id="captcha-error-message"
+                        style="color: red; margin-top: 5px"
+                      ></p>
+                    </div>
+                    <div class="number-captcha-buttons">
+                      <button
+                        type="button"
+                        id="refresh-captcha"
+                        class="number-captcha-button"
+                        style="margin-top: 5px"
+                      >
+                        Refresh
+                      </button>
+                      <button class="number-captcha-button" type="submit">
+                        Subscribe
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Services</h4>
+              <ul>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/enterprise-application-development"
+                    >Enterprise Application Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/web_application_development"
+                    >Web Application Development</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/mobile-application-development"
+                    >Mobile Application Development</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/cloud-services"
+                    >Cloud Services</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/application-services-and-modernization"
+                    >Application Services &amp; Modernization</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/data-engineering"
+                    >Data Engineering</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/business-process-engineering"
+                    >Business Process Engineering</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Company</h4>
+              <ul>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/about-us">About Us</a>
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/all-blogs">Blogs</a>
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/testimonials"
+                    >Testimonials</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/careers">Careers</a>
+                  <span class="hire-box">We're Hiring</span>
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/contact-us"
+                    >Contact us</a
+                  >
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Solutions</h4>
+              <ul>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/salesforce"
+                    >Salesforce</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/service-now"
+                    >ServiceNow</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/data-warehousing-and-bi"
+                    >Data Warehousing and BI</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/devops">DevOps</a>
+                </li>
+              </ul>
+            </div>
+            <div class="col-lg-2 col-md-2">
+              <h4>Products</h4>
+              <ul>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#smart"
+                    >SMARTᵀᴹ</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#enotify"
+                    >eNotify</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#ewotc"
+                    >e-WOTC</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#idesk"
+                    >iDesk</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#ischeduler"
+                    >iScheduler</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#elc-intake"
+                    >ELC Intake</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#sureviewpro"
+                    >SureViewPro (CAST)</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/products#multi-tiered-support-system"
+                    >Multi-Tiered Support System</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="https://sgssite24.sgssys.info/products#event-emergency-notification"
+                    >Event / Emergency Notifications</a
+                  >
+                </li>
+                <li>
+                  <a href="https://sgssite24.sgssys.info/products#vendor-suite"
+                    >Vendor Suite</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-12 col-md-12 footer-row-2">
+            <div class="social-icons">
+              <a href="https://www.facebook.com/sgstechnologie/" target="_blank"
+                ><img
+                  src="images/Footer-icons/footer-fb-icon.png"
+              /></a>
+              <a href="https://twitter.com/sgstechnologie" target="_blank"
+                ><img src="images/Footer-icons/footer-x-icon.png"
+              /></a>
+              <a
+                href="https://www.instagram.com/sgstechnologie/"
+                target="_blank"
+                ><img
+                  src="images/Footer-icons/footer-instagram-icon.png"
+              /></a>
+              <a
+                href="https://www.linkedin.com/authwall?trk=bf&amp;trkInfo=AQFMcKJHof8ZbQAAAW_2FccgXoXBlNrG_ndK-0X_DPKpvG-GXR3jm89BJjk69jweXmwE6Ai_X2-7l6yGRZOBhXLoGsLGZtO9Pse06MYkJ1GJ7dUxrg4EG6jpqh-CKUnGcddgCyw=&amp;originalReferer=&amp;sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fsgs-technologie"
+                target="_blank"
+                ><img
+                  src="images/Footer-icons/footer-linkedin-icon.png"
+              /></a>
+              <a
+                href="https://www.youtube.com/user/seomajesticpeople"
+                target="_blank"
+                ><img
+                  src="images/Footer-icons/footer-youtube-icon.png"
+              /></a>
+              <a
+                href="https://www.pinterest.com/sgstechnologie/"
+                target="_blank"
+                ><img
+                  src="images/Footer-icons/footer-pinterest-icon.png"
+              /></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="m-0 text-secondary text-center">
+          Copyright © 2026 | SGS Technologies. All rights reserved.
+        </p>
+      </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
