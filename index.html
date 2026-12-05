@@ -35,7 +35,7 @@
       href="https://cdn-uicons.flaticon.com/2.6.0/uicons-brands/css/uicons-brands.css"
     />
 
-    <!-- Custom styles -->
+    <!-- Custom styles (mega menu styles now live inside main.css) -->
     <link rel="stylesheet" href="./styles/main.css" />
   </head>
   <body>
@@ -70,12 +70,14 @@
 
           <div class="collapse navbar-collapse" id="mainNav">
             <ul class="navbar-nav mx-lg-auto gap-lg-3 py-3 py-lg-0">
-              <li class="nav-item dropdown">
+              <!-- ===== WHAT WE DO : MEGA MENU (opens on click) ===== -->
+              <li class="nav-item dropdown position-static">
                 <a
                   class="nav-link dropdown-toggle d-flex align-items-center gap-2"
                   href="#"
                   role="button"
                   data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
                   aria-expanded="false"
                 >
                   What we do
@@ -84,11 +86,102 @@
                     aria-hidden="true"
                   ></i>
                 </a>
-                <!-- Submenu items are not defined in the wireframe -->
-                <ul class="dropdown-menu">
-                  <li><a class="dropdown-item" href="#">Submenu item</a></li>
-                </ul>
+
+                <div class="dropdown-menu mega-menu">
+                  <div class="row g-4">
+                    <!-- Promo card (shown after the links on mobile) -->
+                    <div class="col-lg-5 order-2 order-lg-1">
+                      <div class="mega-promo h-100">
+                        <div class="mega-promo__media">
+                          <img
+                            src="images/mega-menu-img.png"
+                            alt=""
+                            onerror="this.remove()"
+                          />
+                        </div>
+                        <h2 class="mega-promo__title">
+                          A Trusted Software Development Partner
+                        </h2>
+                        <p class="mega-promo__desc">
+                          At SGS Technologies, we build custom software
+                          solutions delivered to perfection. From platform
+                          integration, implementation, and delivering quality
+                          in-house applications, we make software affordable to
+                          all
+                        </p>
+                        <a href="#contact" class="btn btn-brand"
+                          >Talk to Our Experts</a
+                        >
+                      </div>
+                    </div>
+
+                    <!-- Link columns (first on mobile) -->
+                    <div class="col-lg-7 order-1 order-lg-2">
+                      <div class="row g-4">
+                        <div class="col-12 col-md-5">
+                          <h3 class="mega-col__title">Services</h3>
+                          <ul class="mega-col__list">
+                            <li>
+                              <a href="#" class="is-active"
+                                >Application Services &amp; Modernization</a
+                              >
+                            </li>
+                            <li>
+                              <a href="#">Business Process Engineering</a>
+                            </li>
+                            <li><a href="#">Cloud Services</a></li>
+                            <li><a href="#">Cyber Security</a></li>
+                            <li><a href="#">Data Engineering</a></li>
+                            <li><a href="#">Design Experience</a></li>
+                            <li>
+                              <a
+                                href="https://www.sgstechnologies.net/it-staff-augmentation"
+                                target="_blank"
+                                rel="noopener"
+                                >IT Staff Augmentation</a
+                              >
+                            </li>
+                            <li><a href="#">Platform Services</a></li>
+                            <li>
+                              <a href="#"
+                                >Quality Engineering &amp; Assurance</a
+                              >
+                            </li>
+                            <li><a href="#">Global capability center</a></li>
+                          </ul>
+                        </div>
+                        <div class="col-6 col-md-3">
+                          <h3 class="mega-col__title">Industries</h3>
+                          <ul class="mega-col__list">
+                            <li><a href="#">Automotive</a></li>
+                            <li><a href="#">Banking</a></li>
+                            <li><a href="#">Healthcare</a></li>
+                            <li><a href="#">Insurance</a></li>
+                            <li><a href="#">Government</a></li>
+                            <li><a href="#">Retail</a></li>
+                            <li><a href="#">Utilities</a></li>
+                            <li><a href="#">Travel</a></li>
+                          </ul>
+                        </div>
+                        <div class="col-6 col-md-4">
+                          <h3 class="mega-col__title">Our Products</h3>
+                          <ul class="mega-col__list">
+                            <li><a href="#">e-Notify</a></li>
+                            <li><a href="#">Smart</a></li>
+                            <li><a href="#">e-WOTC</a></li>
+                            <li><a href="#">i-Scheduler</a></li>
+                            <li><a href="#">i-Desk</a></li>
+                            <li><a href="#">Sure view pro</a></li>
+                            <li><a href="#">Vendor suite</a></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </li>
+              <!-- ===== /WHAT WE DO ===== -->
+
               <li class="nav-item dropdown">
                 <a
                   class="nav-link dropdown-toggle d-flex align-items-center gap-2"
@@ -127,7 +220,7 @@
               </li>
               <li class="nav-item"><a class="nav-link" href="#">Careers</a></li>
               <li class="nav-item">
-                <a class="nav-link" href="contact-us.html">Contactus</a>
+                <a class="nav-link" href="contact-us.html">Contact us</a>
               </li>
             </ul>
 
@@ -182,7 +275,7 @@
             <div class="col-12 col-lg-6">
               <div class="hero-visual mx-auto">
                 <img
-                  src="/images/hero-section-img.png"
+                  src="images/hero-section-img.png"
                   width="560"
                   height="560"
                   class="img-fluid position-relative"
@@ -193,32 +286,32 @@
           </div>
         </div>
 
-        <!-- Partner logos strip -->
+        <!-- Partner logos strip (the list is cloned by the script at the bottom) -->
         <div class="partners pb-4">
           <p class="text-center text-body-muted mb-3">
             Backed by Global Standards &amp; Leading Technology Partners
           </p>
           <div class="marquee">
             <ul class="marquee__track list-unstyled mb-0">
-              <li><img src="/images/Brand-logos/IBM_logo.png" alt="IBM" /></li>
+              <li><img src="images/Brand-logos/IBM_logo.png" alt="IBM" /></li>
               <li>
                 <img
-                  src="/images/Brand-logos/microsoft-logo-dark.png"
+                  src="images/Brand-logos/microsoft-logo-dark.png"
                   alt="Microsoft"
                 />
               </li>
               <li>
-                <img src="/images/Brand-logos/Oracle-logo.png" alt="Oracle" />
+                <img src="images/Brand-logos/Oracle-logo.png" alt="Oracle" />
               </li>
               <li>
                 <img
-                  src="/images/Brand-logos/Salesforce%20Logo.png"
+                  src="images/Brand-logos/Salesforce%20Logo.png"
                   alt="Salesforce"
                 />
               </li>
               <li>
                 <img
-                  src="/images/Brand-logos/servicenow-logo.png"
+                  src="images/Brand-logos/servicenow-logo.png"
                   alt="ServiceNow"
                 />
               </li>
@@ -226,6 +319,7 @@
           </div>
         </div>
       </section>
+
       <!-- ============ WHY SGS ============ -->
       <section class="section bg-white" aria-labelledby="why-title">
         <div class="container">
@@ -317,6 +411,7 @@
           </div>
         </div>
       </section>
+
       <!-- ============ TESTIMONIALS (stacked card slider) ============ -->
       <section
         id="testimonials"
@@ -400,9 +495,10 @@
                     </blockquote>
                     <figcaption class="testimonial-author bg-white border p-3">
                       <span class="d-block fs-5 text-dark">Rudy Jamison</span>
-                      <span class="d-block small text-body-muted">
-                        Executive Director, Jacksonville Human Rights Commission
-                      </span>
+                      <span class="d-block small text-body-muted"
+                        >Executive Director, Jacksonville Human Rights
+                        Commission</span
+                      >
                     </figcaption>
                   </figure>
                 </div>
@@ -461,13 +557,13 @@
                       </p>
                     </blockquote>
                     <figcaption class="testimonial-author bg-white border p-3">
-                      <span class="d-block fs-5 text-dark">
-                        Michelle J. Banks
-                      </span>
-                      <span class="d-block small text-body-muted">
-                        Executive Assistant, Jacksonville Human Rights
-                        Commission
-                      </span>
+                      <span class="d-block fs-5 text-dark"
+                        >Michelle J. Banks</span
+                      >
+                      <span class="d-block small text-body-muted"
+                        >Executive Assistant, Jacksonville Human Rights
+                        Commission</span
+                      >
                     </figcaption>
                   </figure>
                 </div>
@@ -483,7 +579,7 @@
                       height="420"
                       loading="lazy"
                       class="img-fluid w-100"
-                      alt="Client Name video testimonial"
+                      alt="Michelle J. Banks video testimonial"
                     />
                     <button
                       type="button"
@@ -491,7 +587,7 @@
                       data-bs-toggle="modal"
                       data-bs-target="#videoModal"
                       data-video="https://youtu.be/r9bsSfgPMhs?si=N3fO_lqIsrQGiaB4"
-                      aria-label="Play Client Name’s video testimonial"
+                      aria-label="Play Michelle J. Banks’s video testimonial"
                     >
                       <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
                     </button>
@@ -547,7 +643,7 @@
                       height="420"
                       loading="lazy"
                       class="img-fluid w-100"
-                      alt="Client Name video testimonial"
+                      alt="Chad Sykes Burns video testimonial"
                     />
                     <button
                       type="button"
@@ -555,7 +651,7 @@
                       data-bs-toggle="modal"
                       data-bs-target="#videoModal"
                       data-video="https://youtu.be/j8QWC3IkyO4?si=_AvfmHqbgMXb4MK9"
-                      aria-label="Play Client Name’s video testimonial"
+                      aria-label="Play Chad Sykes Burns’s video testimonial"
                     >
                       <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
                     </button>
@@ -609,7 +705,7 @@
                       height="420"
                       loading="lazy"
                       class="img-fluid w-100"
-                      alt="Client Name video testimonial"
+                      alt="City of Jacksonville video testimonial"
                     />
                     <button
                       type="button"
@@ -617,7 +713,7 @@
                       data-bs-toggle="modal"
                       data-bs-target="#videoModal"
                       data-video="https://youtu.be/ZP_vr6ooYuQ?si=k9f0zcg9BDkx_XnK"
-                      aria-label="Play Client Name’s video testimonial"
+                      aria-label="Play City of Jacksonville’s video testimonial"
                     >
                       <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
                     </button>
@@ -671,7 +767,7 @@
                       height="420"
                       loading="lazy"
                       class="img-fluid w-100"
-                      alt="Client Name video testimonial"
+                      alt="Candace Moody video testimonial"
                     />
                     <button
                       type="button"
@@ -679,7 +775,7 @@
                       data-bs-toggle="modal"
                       data-bs-target="#videoModal"
                       data-video="https://youtu.be/DY-OSTnVCHY?si=qb6olCtNMuzhq4Wh"
-                      aria-label="Play Client Name’s video testimonial"
+                      aria-label="Play Candace Moody’s video testimonial"
                     >
                       <i class="fi fi-rr-play d-flex" aria-hidden="true"></i>
                     </button>
@@ -690,7 +786,8 @@
           </div>
         </div>
       </section>
-      <!-- One shared video modal (outside the section and the cards) -->
+
+      <!-- One shared video modal (outside the section so the stack's transforms can't affect it). -->
       <div
         class="modal fade"
         id="videoModal"
@@ -725,41 +822,7 @@
           </div>
         </div>
       </div>
-      <!-- One shared video modal (kept outside the section so the stack's transforms can't affect it) -->
-      <div
-        class="modal fade"
-        id="videoModal"
-        tabindex="-1"
-        aria-labelledby="videoModalTitle"
-        aria-hidden="true"
-      >
-        <div class="modal-dialog modal-dialog-centered modal-lg">
-          <div class="modal-content bg-black border-0">
-            <div class="modal-header border-0 pb-0">
-              <h5 class="modal-title visually-hidden" id="videoModalTitle">
-                Video testimonial
-              </h5>
-              <button
-                type="button"
-                class="btn-close btn-close-white"
-                data-bs-dismiss="modal"
-                aria-label="Close"
-              ></button>
-            </div>
-            <div class="modal-body">
-              <div class="ratio ratio-16x9">
-                <iframe
-                  id="videoFrame"
-                  src=""
-                  title="Video testimonial"
-                  allow="autoplay; encrypted-media; fullscreen"
-                  allowfullscreen
-                ></iframe>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+
       <!-- ============ INDUSTRIES WE SERVE ============ -->
       <section
         class="section section-dark industries text-white position-relative overflow-hidden"
@@ -811,7 +874,9 @@
                     ></span>
                     <h3 class="industry-title mb-3">Banking &amp; Insurance</h3>
                     <div class="link-learn-container">
-                      <button class="link-learn">Lear more</button>
+                      <button type="button" class="link-learn">
+                        Learn more
+                      </button>
                       <i
                         class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
                         aria-hidden="true"
@@ -830,7 +895,9 @@
                     ></span>
                     <h3 class="industry-title mb-3">Healthcare</h3>
                     <div class="link-learn-container">
-                      <button class="link-learn">Lear more</button>
+                      <button type="button" class="link-learn">
+                        Learn more
+                      </button>
                       <i
                         class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
                         aria-hidden="true"
@@ -849,7 +916,9 @@
                     ></span>
                     <h3 class="industry-title mb-3">Energy &amp; Utilities</h3>
                     <div class="link-learn-container">
-                      <button class="link-learn">Lear more</button>
+                      <button type="button" class="link-learn">
+                        Learn more
+                      </button>
                       <i
                         class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
                         aria-hidden="true"
@@ -868,7 +937,9 @@
                     ></span>
                     <h3 class="industry-title mb-3">Government &amp; Legal</h3>
                     <div class="link-learn-container">
-                      <button class="link-learn">Lear more</button>
+                      <button type="button" class="link-learn">
+                        Learn more
+                      </button>
                       <i
                         class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
                         aria-hidden="true"
@@ -889,7 +960,9 @@
                       Consumer Goods &amp; Services
                     </h3>
                     <div class="link-learn-container">
-                      <button class="link-learn">Lear more</button>
+                      <button type="button" class="link-learn">
+                        Learn more
+                      </button>
                       <i
                         class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
                         aria-hidden="true"
@@ -910,7 +983,9 @@
                       Communication &amp; Media
                     </h3>
                     <div class="link-learn-container">
-                      <button class="link-learn">Lear more</button>
+                      <button type="button" class="link-learn">
+                        Learn more
+                      </button>
                       <i
                         class="fi fi-rr-arrow-small-right d-flex link-learn-icon"
                         aria-hidden="true"
@@ -923,6 +998,7 @@
           </div>
         </div>
       </section>
+
       <!-- ============ IMPACT IN NUMBERS ============ -->
       <section class="section bg-white" aria-labelledby="impact-title">
         <div class="container">
@@ -1001,6 +1077,7 @@
           </div>
         </div>
       </section>
+
       <!-- ============ ORGANIZATIONS THAT TRUST SGS ============ -->
       <section class="section bg-soft" aria-labelledby="orgs-title">
         <div class="container">
@@ -1128,6 +1205,7 @@
           </ul>
         </div>
       </section>
+
       <!-- ============ CTA: READY TO START ============ -->
       <section
         class="section section-dark cta position-relative overflow-hidden"
@@ -1155,6 +1233,7 @@
         </div>
       </section>
     </main>
+
     <!-- ============ CONTACT FORM ============ -->
     <section
       id="contact"
@@ -1388,42 +1467,7 @@
         </div>
       </div>
     </section>
-    <!-- ============ VIDEO MODAL (opened by the testimonial play button) ============ -->
-    <div
-      class="modal fade"
-      id="videoModal"
-      tabindex="-1"
-      aria-labelledby="videoModalTitle"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered modal-lg">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title fs-5" id="videoModalTitle">
-              Rudy Jamison’s testimonial
-            </h2>
-            <button
-              type="button"
-              class="btn-close"
-              data-bs-dismiss="modal"
-              aria-label="Close"
-            ></button>
-          </div>
-          <div class="modal-body p-0">
-            <!-- Replace with the real video embed -->
-            <div class="ratio ratio-16x9">
-              <img
-                src="https://placehold.co/1280x720"
-                width="1280"
-                height="720"
-                class="object-fit-cover"
-                alt="Video placeholder for Rudy Jamison’s client testimonial"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+
     <!-- floating top button -->
     <button id="backToHero" aria-label="Back to top">
       <svg class="progress-ring" width="60" height="60" viewBox="0 0 60 60">
@@ -1461,13 +1505,14 @@
         <path d="M18 15l-6-6-6 6" />
       </svg>
     </button>
+
     <!-- Footer  -->
     <footer class="footer-sec">
       <div class="container">
         <div class="footer-top pad-btwn">
           <div class="col-lg-12 col-md-12 footer-row-1">
             <div class="col-lg-3 col-md-3">
-              <img src="images/SGS_LOGO_white.png" />
+              <img src="images/SGS_LOGO_white.png" alt="SGS Technologies" />
               <div class="addr-blk">
                 <p>
                   9995 Gate Parkway N, Suite 400, <br />Jacksonville, FL 32246
@@ -1690,31 +1735,51 @@
           </div>
           <div class="col-lg-12 col-md-12 footer-row-2">
             <div class="social-icons">
-              <a href="https://www.facebook.com/sgstechnologie/" target="_blank"
-                ><img src="images/Footer-icons/footer-fb-icon.png"
+              <a
+                href="https://www.facebook.com/sgstechnologie/"
+                target="_blank"
+                rel="noopener"
+                aria-label="SGS on Facebook"
+                ><img src="images/Footer-icons/footer-fb-icon.png" alt=""
               /></a>
-              <a href="https://twitter.com/sgstechnologie" target="_blank"
-                ><img src="images/Footer-icons/footer-x-icon.png"
+              <a
+                href="https://twitter.com/sgstechnologie"
+                target="_blank"
+                rel="noopener"
+                aria-label="SGS on X"
+                ><img src="images/Footer-icons/footer-x-icon.png" alt=""
               /></a>
               <a
                 href="https://www.instagram.com/sgstechnologie/"
                 target="_blank"
-                ><img src="images/Footer-icons/footer-instagram-icon.png"
+                rel="noopener"
+                aria-label="SGS on Instagram"
+                ><img
+                  src="images/Footer-icons/footer-instagram-icon.png"
+                  alt=""
               /></a>
               <a
                 href="https://www.linkedin.com/authwall?trk=bf&amp;trkInfo=AQFMcKJHof8ZbQAAAW_2FccgXoXBlNrG_ndK-0X_DPKpvG-GXR3jm89BJjk69jweXmwE6Ai_X2-7l6yGRZOBhXLoGsLGZtO9Pse06MYkJ1GJ7dUxrg4EG6jpqh-CKUnGcddgCyw=&amp;originalReferer=&amp;sessionRedirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fsgs-technologie"
                 target="_blank"
-                ><img src="images/Footer-icons/footer-linkedin-icon.png"
+                rel="noopener"
+                aria-label="SGS on LinkedIn"
+                ><img src="images/Footer-icons/footer-linkedin-icon.png" alt=""
               /></a>
               <a
                 href="https://www.youtube.com/user/seomajesticpeople"
                 target="_blank"
-                ><img src="images/Footer-icons/footer-youtube-icon.png"
+                rel="noopener"
+                aria-label="SGS on YouTube"
+                ><img src="images/Footer-icons/footer-youtube-icon.png" alt=""
               /></a>
               <a
                 href="https://www.pinterest.com/sgstechnologie/"
                 target="_blank"
-                ><img src="images/Footer-icons/footer-pinterest-icon.png"
+                rel="noopener"
+                aria-label="SGS on Pinterest"
+                ><img
+                  src="images/Footer-icons/footer-pinterest-icon.png"
+                  alt=""
               /></a>
             </div>
           </div>
@@ -1726,11 +1791,9 @@
         </p>
       </div>
     </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="scripts/main.js"></script>
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-      AOS.init();
-    </script>
   </body>
 </html>
