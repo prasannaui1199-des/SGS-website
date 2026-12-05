@@ -244,3 +244,29 @@
 .footer-row-1 {
   display: flex;
 }
+/* Mega menu styles */
+
+
+
+
+
+
+@media (max-width: 575px) {
+  .footer-row-1 {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .social-icons {
+    justify-content: flex-start;
+  }
+}
+@media (576px <= width <= 1024px) {
+  .footer-row-1 {
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0px;
+  }
+  .social-icons {
+    justify-content: flex-start;
+  }
+}
